@@ -3,7 +3,7 @@ import { codeAccessMailto } from "@/lib/contact";
 import { OpenMark, TickMark } from "./Marks";
 
 function ProjectRow({ project, as: Title }: { project: Project; as: "h2" | "h3" }) {
-  const { title, summary, technologies, proofs = [], demo, liveUrl } = project;
+  const { title, summary, technologies, proofs = [], demo, liveUrl, shot } = project;
 
   return (
     <article className="row">
@@ -34,6 +34,14 @@ function ProjectRow({ project, as: Title }: { project: Project; as: "h2" | "h3" 
             </li>
           )}
         </ul>
+        {demo === "live" && liveUrl && shot && (
+          <a className="shot" href={liveUrl} target="_blank" rel="noopener noreferrer">
+            {/* El sitio se exporta como archivos estáticos: no hay optimizador de imágenes, la captura ya va en WebP. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={shot.src} alt={shot.alt} width={960} height={600} loading="lazy" decoding="async" />
+            <span className="sr"> (abre la demo en una pestaña nueva)</span>
+          </a>
+        )}
         <div className="acts">
           {demo === "live" && liveUrl && (
             <a className="btn" href={liveUrl} target="_blank" rel="noopener noreferrer">

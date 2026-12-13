@@ -23,6 +23,8 @@ export interface Project {
   /** Comprobaciones verificadas en el código, el CI o producción. Solo lo que hoy se puede demostrar. */
   proofs?: string[];
   image?: string;
+  /** Captura de la demo en línea (960 × 600), solo cuando demo === "live". */
+  shot?: { src: string; alt: string };
 }
 
 const projects: Project[] = [
@@ -43,6 +45,10 @@ const projects: Project[] = [
       "Defensa contra SSRF en varias capas, con pruebas de regresión",
     ],
     image: "/projects/vulnerability-scanner.jpeg",
+    shot: {
+      src: "/projects/scanner-demo.webp",
+      alt: "Informe de ejemplo del escáner: el sello CON OBSERVACIONES y el resumen de 6 hallazgos por gravedad.",
+    },
   },
   {
     id: "p3",
@@ -60,6 +66,10 @@ const projects: Project[] = [
       "Hallazgos de una revisión propia (SSRF, DoS, dependencias) corregidos y cubiertos por pruebas",
     ],
     image: "/projects/recon_scope_card_v3.svg",
+    shot: {
+      src: "/projects/recon-scope-demo.webp",
+      alt: "Demo de Recon Scope: el informe de un reconocimiento de ejemplo, con los hallazgos por gravedad y los pasos del motor.",
+    },
   },
   {
     id: "p4",
@@ -77,6 +87,10 @@ const projects: Project[] = [
     ],
     technologies: ["Python", "FastAPI", "Next.js", "TypeScript", "Redis", "Supabase", "WebSocket", "JWT"],
     image: "/images/log-sentinel-banner.svg",
+    shot: {
+      src: "/projects/log-sentinel-demo.webp",
+      alt: "Demo de Log-Sentinel: el registro del servidor con las peticiones de un ataque y las alertas de gravedad alta y media.",
+    },
   },
   {
     id: "p1",

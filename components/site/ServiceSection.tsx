@@ -1,4 +1,4 @@
-import { reviewMailto, sampleReportMailto } from "@/lib/contact";
+import { reviewMailto } from "@/lib/contact";
 
 const STEPS = [
   {
@@ -35,16 +35,12 @@ export default function ServiceSection() {
             Para apps hechas con Next.js, Supabase y Vercel. Reviso el código, la configuración (incluidas las políticas RLS de
             Supabase) y las dependencias, y entrego un informe priorizado en 3 a 5 días hábiles.
           </p>
-          <p className="sv-sample">Informe de muestra: 6 páginas y 10 hallazgos, a pedido.</p>
           <p className="sv-sample">
             Es una revisión acotada: no reemplaza una auditoría de cumplimiento ni un test de penetración completo.
           </p>
           <div className="acts">
             <a className="btn" href={reviewMailto()}>
               Pedir una revisión
-            </a>
-            <a className="lnk" href={sampleReportMailto()}>
-              Pedir el informe de muestra
             </a>
           </div>
         </div>
