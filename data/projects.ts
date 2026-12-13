@@ -52,8 +52,8 @@ const projects: Project[] = [
     description: "Plataforma de reconocimiento automatizado para assessments de seguridad autorizados. Enumera subdominios, escanea puertos y detecta tecnologías con verificación de propiedad de dominio obligatoria antes de cualquier scan.",
     summary: "Mapea qué partes de un sitio están expuestas en Internet, y solo si su dueño lo autoriza: subdominios, puertos y tecnologías.",
     technologies: ["Next.js", "TypeScript", "FastAPI", "Python", "PostgreSQL", "Supabase", "Railway", "Recharts", "Tailwind CSS"],
-    demo: "paused", // la base de datos (Supabase, plan gratuito) está en pausa
-    liveUrl: "https://recon-scope.vercel.app",
+    demo: "live", // demo pública con datos de ejemplo, sin cuenta ni base de datos
+    liveUrl: "https://recon-scope.vercel.app/demo",
     proofs: [
       "272 pruebas automáticas",
       "Prueba de punta a punta con Docker Compose en el CI",
