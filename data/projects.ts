@@ -66,10 +66,10 @@ const projects: Project[] = [
     title: "Log-Sentinel",
     featured: true,
     completedAt: '2026-06',
-    description: "SIEM-lite de Blue Team: ingiere logs, detecta patrones de ataque en tiempo real (fuerza bruta, SQLi, path traversal, XSS, scanners) y transmite alertas a un dashboard live vía WebSocket.",
-    summary: "Recibe los registros (logs) de una aplicación y avisa en tiempo real cuando detecta patrones de ataque: fuerza bruta, inyección SQL, path traversal, XSS y escáneres. Las alertas llegan a un panel en vivo.",
-    demo: "paused", // la base de datos (Supabase, plan gratuito) está en pausa
-    liveUrl: "https://log-sentinel-eta.vercel.app",
+    description: "Detector de ataques web en registros de acceso: reconoce fuerza bruta, SQLi, XSS, path traversal y escáneres, y muestra las alertas en vivo en un panel. Detecta y avisa; no bloquea.",
+    summary: "Lee los registros de acceso de un sitio web y avisa en tiempo real cuando ve patrones de ataque: fuerza bruta, inyección SQL, path traversal, XSS y escáneres. Las alertas llegan a un panel en vivo. Es un proyecto de portfolio: detecta y avisa, no bloquea.",
+    demo: "live", // demo pública con un ataque de ejemplo, sin login ni base de datos
+    liveUrl: "https://log-sentinel-eta.vercel.app/demo",
     proofs: [
       "760 pruebas automáticas",
       "Hallazgos de una revisión propia (ReDoS, entradas sin límite) corregidos y cubiertos por pruebas",
