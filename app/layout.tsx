@@ -33,13 +33,15 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'Franco Villagra — Desarrollador orientado a Ciberseguridad',
-  description: 'Franco Villagra, desarrollador orientado a ciberseguridad. Revisión de seguridad para apps con Next.js, Supabase y Vercel, proyectos y CV.',
+  title: 'Franco Villagra — Pentester web y desarrollador full stack',
+  description: 'Franco Villagra, pentester web y desarrollador full stack. Pruebas de penetración web y desarrollo de apps seguras con Next.js, FastAPI y Supabase. Proyectos y CV.',
   keywords: [
     'Franco Villagra',
     'desarrollador',
     'ciberseguridad',
-    'revisión de seguridad',
+    'pentesting',
+    'hacking ético',
+    'desarrollador full stack',
     'seguridad de aplicaciones web',
     'AppSec',
     'Next.js',
@@ -59,8 +61,8 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: 'Franco Villagra — Desarrollador orientado a Ciberseguridad',
-    description: 'Revisión de seguridad para apps con Next.js, Supabase y Vercel: informe priorizado, con evidencia y plan de corrección. Proyectos y CV.',
+    title: 'Franco Villagra — Pentester web y desarrollador full stack',
+    description: 'Pruebas de penetración web y desarrollo de apps seguras con Next.js, FastAPI y Supabase. Cada falla con su evidencia y su solución. Proyectos y CV.',
     url: SITE_URL,
     siteName: 'Franco Villagra Portfolio',
     locale: 'es_AR',
@@ -70,14 +72,14 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Franco Villagra — Desarrollador orientado a Ciberseguridad',
+        alt: 'Franco Villagra — Pentester web y desarrollador full stack',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Franco Villagra — Desarrollador orientado a Ciberseguridad',
-    description: 'Revisión de seguridad para apps con Next.js, Supabase y Vercel: informe priorizado, con evidencia y plan de corrección. Proyectos y CV.',
+    title: 'Franco Villagra — Pentester web y desarrollador full stack',
+    description: 'Pruebas de penetración web y desarrollo de apps seguras con Next.js, FastAPI y Supabase. Cada falla con su evidencia y su solución. Proyectos y CV.',
     images: ['/og-image.png'],
   },
   robots: {

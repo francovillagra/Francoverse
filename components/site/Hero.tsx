@@ -7,17 +7,17 @@ export default function Hero() {
   return (
     <section className="wrap hero" aria-labelledby="nombre">
       <div className="hero-text">
-        {/* La portada como carátula de un legajo: el oficio de auditor puesto en la forma del sitio. */}
+        {/* La portada como carátula de un legajo: cada prueba de seguridad queda documentada con su evidencia. */}
         <div className="caratula">
           <p className="exp">Legajo N.º FV-001</p>
           <h1 className="h1" id="nombre">
             Franco Villagra
           </h1>
-          <p className="role">Desarrollador orientado a Ciberseguridad</p>
+          <p className="role">Pentester web y desarrollador full stack</p>
           <dl className="cara-fields">
             <div>
               <dt>Carátula</dt>
-              <dd>Villagra, Franco s/ revisión de seguridad de aplicaciones web</dd>
+              <dd>Villagra, Franco s/ pruebas de penetración y desarrollo seguro de aplicaciones web</dd>
             </div>
             <div>
               <dt>Antecedentes</dt>
@@ -25,18 +25,18 @@ export default function Hero() {
             </div>
             <div>
               <dt>Estado</dt>
-              <dd>Disponible para revisiones</dd>
+              <dd>Disponible para proyectos</dd>
             </div>
           </dl>
           <RoundStamp />
         </div>
         <p className="lead">
-          Reviso apps hechas con Next.js, Supabase y Vercel. Cada problema llega con su evidencia y cómo corregirlo, en un informe que
-          tu equipo puede usar.
+          Pruebo la seguridad de tu app web antes que un atacante, te muestro lo que encontré y te ayudo a corregirlo. También
+          desarrollo apps seguras con Next.js, FastAPI y Supabase.
         </p>
         <div className="acts">
           <a className="btn" href={reviewMailto()}>
-            Pedir una revisión
+            Contame tu proyecto
           </a>
           <Link className="lnk" href="/#servicio">
             Cómo trabajo

@@ -7,7 +7,7 @@ import { BoxStamp } from "./Stamp";
 // Pasado este tiempo el ejemplo pasa solo de "Antes" a "Después", una única vez; si la persona toca un botón, deja de hacerlo.
 const AUTO_FLIP_MS = 2400;
 
-/** Un hallazgo real de una revisión propia (Log-Sentinel), con el antes y el después de corregirlo. */
+/** Un hallazgo real de una revisión propia (Detector de ataques web), con el antes y el después de corregirlo. */
 export default function FindingPanel() {
   const [after, setAfter] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -57,7 +57,7 @@ export default function FindingPanel() {
             <div className="only-before">
               <p className="f-label">Qué pasa</p>
               <p className="f-text">
-                Log-Sentinel analiza con expresiones regulares la URL y el user-agent de cada petición, que escribe el atacante. Un
+                El Detector de ataques web analiza con expresiones regulares la URL y el user-agent de cada petición, que escribe el atacante. Un
                 patrón con cuantificadores anidados retrocedía de forma cuadrática ante texto armado a propósito.
               </p>
               <p className="f-label">Evidencia (medida en el código anterior)</p>
@@ -85,7 +85,7 @@ línea de 128 KB: decenas de milisegundos`}</pre>
           </div>
         </div>
       </div>
-      <p className="panel-foot">Hallazgo real de una revisión de mi propio proyecto, Log-Sentinel. Está corregido y cubierto por pruebas.</p>
+      <p className="panel-foot">Hallazgo real de una revisión de mi propio proyecto, el Detector de ataques web. Está corregido y cubierto por pruebas.</p>
     </>
   );
 }

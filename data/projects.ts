@@ -33,7 +33,7 @@ const projects: Project[] = [
   // Primero y destacado: es la única demo que responde hoy y la puerta de entrada a los servicios.
   {
     id: "p2",
-    title: "Web Vulnerability Scanner",
+    title: "Escáner de vulnerabilidades web",
     featured: true,
     completedAt: '2026-06',
     description: "Chequeo básico de seguridad para un sitio web, sin registro: HTTPS y certificado TLS, headers, cookies e información expuesta, con recomendaciones en lenguaje claro.",
@@ -54,7 +54,7 @@ const projects: Project[] = [
   },
   {
     id: "p3",
-    title: "Recon Scope",
+    title: "Mapa de superficie de ataque",
     featured: true,
     completedAt: '2026-06',
     description: "Plataforma de reconocimiento automatizado para assessments de seguridad autorizados. Enumera subdominios, escanea puertos y detecta tecnologías con verificación de propiedad de dominio obligatoria antes de cualquier scan.",
@@ -70,12 +70,12 @@ const projects: Project[] = [
     image: "/projects/recon_scope_card_v3.svg",
     shot: {
       src: "/projects/recon-scope-demo.webp",
-      alt: "Demo de Recon Scope: el informe de un reconocimiento de ejemplo, con los hallazgos por gravedad y los pasos del motor.",
+      alt: "Demo del Mapa de superficie de ataque: el informe de un reconocimiento de ejemplo, con los hallazgos por gravedad y los pasos del motor.",
     },
   },
   {
     id: "p4",
-    title: "Log-Sentinel",
+    title: "Detector de ataques web",
     featured: true,
     completedAt: '2026-06',
     description: "Detector de ataques web en registros de acceso: reconoce fuerza bruta, SQLi, XSS, path traversal y escáneres, y muestra las alertas en vivo en un panel. Detecta y avisa; no bloquea.",
@@ -91,12 +91,12 @@ const projects: Project[] = [
     image: "/images/log-sentinel-banner.svg",
     shot: {
       src: "/projects/log-sentinel-demo.webp",
-      alt: "Demo de Log-Sentinel: el registro del servidor con las peticiones de un ataque y las alertas de gravedad alta y media.",
+      alt: "Demo del Detector de ataques web: el registro del servidor con las peticiones de un ataque y las alertas de gravedad alta y media.",
     },
   },
   {
     id: "p1",
-    title: "Authentication & Authorization API",
+    title: "Login seguro",
     featured: true,
     completedAt: '2026-06',
     description: "API REST con autenticación JWT, rate limiting y bcrypt. Registro, login, logout que revoca la sesión y rutas protegidas por rol. Documentación con ejemplos de uso.",
@@ -113,7 +113,7 @@ const projects: Project[] = [
     image: "/projects/auth-api-card.svg",
     shot: {
       src: "/projects/auth-api-demo.webp",
-      alt: "Demo de Auth API: Ana inicia sesión en una tienda inventada, recibe un pase de 15 minutos y una llave de un solo uso, y al lado se explica qué hizo el sistema.",
+      alt: "Demo de Login seguro: Ana inicia sesión en una tienda inventada, recibe un pase de 15 minutos y una llave de un solo uso, y al lado se explica qué hizo el sistema.",
     },
   },
 ];

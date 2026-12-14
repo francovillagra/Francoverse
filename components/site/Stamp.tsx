@@ -11,14 +11,14 @@ export function RoundStamp() {
       <circle cx="80" cy="80" r="44" />
       <text className="stamp-ring">
         <textPath href="#sello-arco" startOffset="0">
-          AUDITORÍA · EVIDENCIA · VERIFICACIÓN ·
+          PENTESTING · EVIDENCIA · CORRECCIÓN ·
         </textPath>
       </text>
       <text className="stamp-mid" x="80" y="76" textAnchor="middle">
         F. V.
       </text>
       <text className="stamp-small" x="80" y="96" textAnchor="middle">
-        8 AÑOS
+        WEB
       </text>
     </svg>
   );
