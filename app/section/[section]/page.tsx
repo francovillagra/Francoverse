@@ -79,14 +79,18 @@ export default async function SectionPage({ params }: Props) {
             requisito en todo el ciclo de vida del software (SDLC), y pruebo lo que construyo antes de darlo por bueno.
           </p>
           <p>
-            Vengo de 8 años como auditor externo en el sector público: verificar con evidencia es mi oficio. El código de mis
+            Tengo 8 años como auditor externo en el sector público. El código de mis
             proyectos se comparte a pedido, bajo NDA.
+          </p>
+          <p>
+            Practico pentesting web en PortSwigger Web Security Academy y reviso la seguridad de mis propios proyectos: corrijo lo
+            que encuentro y lo documento, con la prueba que demuestra que quedó resuelto.
           </p>
         </div>
         <dl className="facts">
           <div>
             <dt>Formación</dt>
-            <dd>Desarrollo Full Stack (UTN). Licenciatura en Ciberdefensa en curso (FADENA).</dd>
+            <dd>Desarrollo Full Stack (UTN). Licenciatura en Ciberdefensa (FADENA), en pausa.</dd>
           </div>
           <div>
             <dt>Stack</dt>

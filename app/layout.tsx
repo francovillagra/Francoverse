@@ -1,6 +1,6 @@
 // app/layout.tsx
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { Archivo, Courier_Prime } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import ThemeProvider from "@/components/providers/ThemeProvider";
@@ -16,11 +16,19 @@ const archivo = Archivo({
   display: "swap",
 });
 
+// Letra de máquina de escribir para lo que en un legajo va mecanografiado: folios, rótulos y sellos.
+const maquina = Courier_Prime({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-maquina",
+  display: "swap",
+});
+
 // Color de la barra del navegador en el móvil: sigue al sistema (no al botón del sitio).
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F5F7FA" },
-    { media: "(prefers-color-scheme: dark)", color: "#0F1621" },
+    { media: "(prefers-color-scheme: light)", color: "#F3EFE4" },
+    { media: "(prefers-color-scheme: dark)", color: "#15171C" },
   ],
 };
 
@@ -92,7 +100,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     // next-themes cambia la clase de <html> (t-day / t-night) antes de pintar: de ahí `suppressHydrationWarning`.
     <html lang="es" suppressHydrationWarning>
-      <body className={`${archivo.variable} fv`}>
+      <body className={`${archivo.variable} ${maquina.variable} fv`}>
         <ThemeProvider>
           <a className="skip" href="#contenido">
             Ir al contenido

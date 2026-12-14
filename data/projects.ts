@@ -23,6 +23,10 @@ export interface Project {
   /** Comprobaciones verificadas en el código, el CI o producción. Solo lo que hoy se puede demostrar. */
   proofs?: string[];
   image?: string;
+  /** Captura de la demo en línea o de la página del proyecto (960 × 600). */
+  shot?: { src: string; alt: string };
+  /** Página pública del proyecto cuando no hay una demo con pantalla (por ejemplo, una API). */
+  site?: { url: string; label: string };
 }
 
 const projects: Project[] = [
@@ -43,6 +47,10 @@ const projects: Project[] = [
       "Defensa contra SSRF en varias capas, con pruebas de regresión",
     ],
     image: "/projects/vulnerability-scanner.jpeg",
+    shot: {
+      src: "/projects/scanner-demo.webp",
+      alt: "Informe de ejemplo del escáner: el sello CON OBSERVACIONES y el resumen de 6 hallazgos por gravedad.",
+    },
   },
   {
     id: "p3",
@@ -60,6 +68,10 @@ const projects: Project[] = [
       "Hallazgos de una revisión propia (SSRF, DoS, dependencias) corregidos y cubiertos por pruebas",
     ],
     image: "/projects/recon_scope_card_v3.svg",
+    shot: {
+      src: "/projects/recon-scope-demo.webp",
+      alt: "Demo de Recon Scope: el informe de un reconocimiento de ejemplo, con los hallazgos por gravedad y los pasos del motor.",
+    },
   },
   {
     id: "p4",
@@ -77,6 +89,10 @@ const projects: Project[] = [
     ],
     technologies: ["Python", "FastAPI", "Next.js", "TypeScript", "Redis", "Supabase", "WebSocket", "JWT"],
     image: "/images/log-sentinel-banner.svg",
+    shot: {
+      src: "/projects/log-sentinel-demo.webp",
+      alt: "Demo de Log-Sentinel: el registro del servidor con las peticiones de un ataque y las alertas de gravedad alta y media.",
+    },
   },
   {
     id: "p1",
@@ -86,12 +102,13 @@ const projects: Project[] = [
     description: "API REST con autenticación JWT, rate limiting y bcrypt. Registro, login, logout que revoca la sesión y rutas protegidas por rol. Documentación con ejemplos de uso.",
     summary: "API de registro e inicio de sesión: contraseñas con bcrypt, tokens JWT, límite de pedidos y rutas protegidas por rol. Al cerrar sesión, la sesión se revoca.",
     technologies: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "JWT", "Redis", "Zod"],
-    // Sin demo: es una API sin interfaz, y la dirección que se enlazaba antes no era la del proyecto.
+    // Sin demo por ahora: es una API sin pantalla. Cuando tenga su demo para clientes, se suman `site` y `shot`.
     demo: "none",
     proofs: [
       "Refresh tokens con rotación y detección de reuso",
       "RLS activo en las 4 tablas de la base",
       "Pruebas de integración contra PostgreSQL real en el CI",
+      "API publicada y respondiendo en línea",
     ],
     image: "/projects/auth-api-card.svg",
   },

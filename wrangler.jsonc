@@ -7,5 +7,8 @@
   "assets": {
     "directory": "./out",
     "not_found_handling": "404-page"
-  }
+  },
+  // Las ramas que no son main se publican como vista previa con `npx wrangler preview`, que exige este bloque
+  // (puede quedar vacío: los assets y la compatibilidad siguen arriba).
+  "previews": {}
 }

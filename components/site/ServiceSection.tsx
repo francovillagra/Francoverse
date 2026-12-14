@@ -1,4 +1,4 @@
-import { reviewMailto, sampleReportMailto } from "@/lib/contact";
+import { reviewMailto } from "@/lib/contact";
 
 const STEPS = [
   {
@@ -28,6 +28,9 @@ export default function ServiceSection() {
     <section className="sec band" id="servicio" aria-labelledby="t-servicio">
       <div className="wrap sv">
         <div className="sv-head">
+          <p className="folio" aria-hidden="true">
+            Fs. 2 · Procedimiento
+          </p>
           <h2 className="h2" id="t-servicio">
             Revisión de seguridad express
           </h2>
@@ -35,7 +38,6 @@ export default function ServiceSection() {
             Para apps hechas con Next.js, Supabase y Vercel. Reviso el código, la configuración (incluidas las políticas RLS de
             Supabase) y las dependencias, y entrego un informe priorizado en 3 a 5 días hábiles.
           </p>
-          <p className="sv-sample">Informe de muestra: 6 páginas y 10 hallazgos, a pedido.</p>
           <p className="sv-sample">
             Es una revisión acotada: no reemplaza una auditoría de cumplimiento ni un test de penetración completo.
           </p>
@@ -43,16 +45,13 @@ export default function ServiceSection() {
             <a className="btn" href={reviewMailto()}>
               Pedir una revisión
             </a>
-            <a className="lnk" href={sampleReportMailto()}>
-              Pedir el informe de muestra
-            </a>
           </div>
         </div>
         <ol className="steps" role="list">
           {STEPS.map((step, index) => (
             <li className="step" key={step.title}>
               <span className="n" aria-hidden="true">
-                {index + 1}
+                {String(index + 1).padStart(2, "0")}.
               </span>
               <div>
                 <h3>{step.title}</h3>

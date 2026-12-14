@@ -5,10 +5,13 @@ export default function ContactSection() {
     <section className="sec band-dark" id="contacto" aria-labelledby="t-contacto">
       <div className="wrap ct">
         <div className="ct-main">
+          <p className="folio" aria-hidden="true">
+            Fs. 4 · Contacto
+          </p>
           <h2 className="h2" id="t-contacto">
             Contacto
           </h2>
-          <p>Escríbeme con el nombre de la app y su stack, y te propongo un alcance por escrito.</p>
+          <p>Escribime con el nombre de la app y su stack, y te propongo un alcance por escrito.</p>
           <div className="acts">
             <a className="btn" href={reviewMailto()}>
               Pedir una revisión

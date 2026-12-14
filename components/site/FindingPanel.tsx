@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { CrossMark, TickMark } from "./Marks";
+import { BoxStamp } from "./Stamp";
 
 // Pasado este tiempo el ejemplo pasa solo de "Antes" a "Después", una única vez; si la persona toca un botón, deja de hacerlo.
 const AUTO_FLIP_MS = 2400;
 
-/** Un hallazgo de ejemplo (datos ficticios), con el antes y el después de corregirlo. */
+/** Un hallazgo real de una revisión propia (Log-Sentinel), con el antes y el después de corregirlo. */
 export default function FindingPanel() {
   const [after, setAfter] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -30,7 +31,9 @@ export default function FindingPanel() {
     <>
       <div className={`panel ${after ? "is-after" : "is-before"}`}>
         <div className="panel-top">
-          <p>Ejemplo de hallazgo</p>
+          <p>
+            <span className="fs">Fs. 1</span> Un hallazgo real
+          </p>
           <div className="seg" role="group" aria-label="Estado del hallazgo">
             <button type="button" aria-pressed={!after} onClick={() => show(false)}>
               Antes
@@ -46,49 +49,43 @@ export default function FindingPanel() {
             <TickMark width={46} height={43} className="tick only-after" />
           </div>
           <div className="f">
-            <h2 className="f-title">Tabla sin RLS: cualquiera puede leer los datos de otros usuarios</h2>
+            <BoxStamp className="only-after">Corregido</BoxStamp>
+            <h2 className="f-title">Una sola petición podía dejar sin respuesta al detector (ReDoS)</h2>
             <p className="f-status only-before">Abierto, gravedad alta</p>
             <p className="f-status only-after">Corregido y verificado</p>
 
             <div className="only-before">
               <p className="f-label">Qué pasa</p>
               <p className="f-text">
-                La tabla profiles no tiene RLS activo. Con la clave pública de la app, cualquiera puede pedir todas sus filas.
+                Log-Sentinel analiza con expresiones regulares la URL y el user-agent de cada petición, que escribe el atacante. Un
+                patrón con cuantificadores anidados retrocedía de forma cuadrática ante texto armado a propósito.
               </p>
-              <p className="f-label">Evidencia</p>
-              <pre className="code">{`GET /rest/v1/profiles?select=id,email
-apikey: <clave pública>
+              <p className="f-label">Evidencia (medida en el código anterior)</p>
+              <pre className="code">{`GET /?q=<img<img<img<img…   32 KB, sin cerrar
+patrón XSS anterior:   `}<span className="bad">0,85 s de CPU</span>{`
 
-200 OK
-[
-  { "id": "7f3a…", "email": "`}<span className="bad">ana@ejemplo.com</span>{`" },
-  { "id": "c91b…", "email": "`}<span className="bad">luis@ejemplo.com</span>{`" },
-  { "id": "2d08…", "email": "`}<span className="bad">marta@ejemplo.com</span>{`" }
-]`}</pre>
+64 KB de espacios en una petición
+análisis completo:     `}<span className="bad">6 s de CPU</span></pre>
               <p className="f-label">Corrección recomendada</p>
-              <p className="f-text">Activar RLS en la tabla y crear una política para que cada usuario lea solo su fila.</p>
+              <p className="f-text">Reescribir los patrones sin cuantificadores anidados y limitar el largo de cada línea.</p>
             </div>
 
             <div className="only-after">
               <p className="f-label">Corrección aplicada</p>
-              <pre className="code">{`alter table public.profiles
-  enable row level security;
-
-create policy "cada usuario ve su fila"
-  on public.profiles for select
-  using (auth.uid() = id);`}</pre>
+              <pre className="code">{`# Ningún patrón usa cuantificadores anidados
+MAX_LINE_CHARS = 131_072   # 128 KB por línea`}</pre>
               <p className="f-label">Verificación</p>
-              <p className="f-text">Mismo pedido, sin sesión: ya no devuelve filas ajenas.</p>
-              <pre className="code">{`GET /rest/v1/profiles?select=id,email
-apikey: <clave pública>
-
-200 OK
-[]`}</pre>
+              <p className="f-text">
+                Una prueba manda cada entrada hostil con tamaño n y 8n: si el costo fuera cuadrático, crecería 64 veces; se exige
+                menos de 20.
+              </p>
+              <pre className="code">{`test_redos.py   costo(8n) < 20 × costo(n)   ok
+línea de 128 KB: decenas de milisegundos`}</pre>
             </div>
           </div>
         </div>
       </div>
-      <p className="panel-foot">Ejemplo con datos ficticios, basado en un tipo de hallazgo de mi informe de muestra.</p>
+      <p className="panel-foot">Hallazgo real de una revisión de mi propio proyecto, Log-Sentinel. Está corregido y cubierto por pruebas.</p>
     </>
   );
 }
