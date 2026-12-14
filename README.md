@@ -12,7 +12,7 @@ Proyectos que combinan desarrollo (TypeScript/Next.js · Python/FastAPI) con seg
 
 Una sola página, con una barra superior que incluye el botón del modo nocturno:
 
-- **Portada** — Nombre, perfil y un hallazgo de ejemplo (con datos ficticios) que pasa de «Antes» a «Después» de corregirlo
+- **Portada** — Nombre, perfil y un hallazgo real de Log-Sentinel (ReDoS) que pasa de «Antes» a «Después» de corregirlo
 - **Servicio** — Revisión de seguridad express para aplicaciones Next.js/Supabase/Vercel: alcance por escrito, revisión, informe, llamada de devolución y verificación opcional. Los botones abren un correo con una plantilla
 - **Proyectos** — Una fila por proyecto, con su stack, las comprobaciones verificadas, el estado de la demo y el pedido de acceso al código. La misma lista está en `/proyectos`
 - **Contacto** — Email, CV en PDF y redes
@@ -142,13 +142,13 @@ Francoverse/
 │   ├── providers/                # ThemeProvider (next-themes, clases t-day y t-night)
 │   └── site/                     # SiteHeader, ThemeToggle, Hero, FindingPanel, ServiceSection, ProjectsSection, ContactSection, SiteFooter, Marks
 ├── data/
-│   └── projects.ts               # Proyectos: resumen, stack, estado de la demo (demo) y comprobaciones (proofs)
+│   └── projects.ts               # Proyectos: resumen, stack, estado de la demo (demo), comprobaciones (proofs) y captura de la demo (shot)
 ├── lib/
-│   ├── contact.ts                # Email de contacto, URL del escáner y mailto de la revisión, del informe de muestra y del acceso al código
+│   ├── contact.ts                # Email de contacto, URL del escáner y mailto de la revisión y del acceso al código
 │   ├── security-headers.ts       # Headers de seguridad y CSP
 │   └── site-url.ts               # URL del sitio y modo estático
 ├── public/
-│   └── projects/                 # Imágenes de la versión anterior (el diseño actual no las usa)
+│   └── projects/                 # Capturas de las demos (*-demo.webp) e imágenes de la versión anterior
 └── types/                        # Tipos TypeScript globales
 ```
 
