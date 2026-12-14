@@ -43,8 +43,8 @@ export default function Hero() {
           </Link>
         </div>
         <p className="note">
-          Hace 8 años que soy auditor externo en el sector público, y eso me dejó una costumbre: no doy nada por bueno sin evidencia. Hoy estudio la
-          Licenciatura en Ciberdefensa (FADENA), practico pentesting web en PortSwigger Web Security Academy y reviso la seguridad de
+          Tengo 8 años como auditor externo en el sector público. La Licenciatura en Ciberdefensa (FADENA) la tengo
+          en pausa. Practico pentesting web en PortSwigger Web Security Academy y reviso la seguridad de
           mis propios proyectos: lo que encuentro lo corrijo y lo documento, como el hallazgo de este ejemplo.
         </p>
       </div>

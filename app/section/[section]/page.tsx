@@ -79,7 +79,7 @@ export default async function SectionPage({ params }: Props) {
             requisito en todo el ciclo de vida del software (SDLC), y pruebo lo que construyo antes de darlo por bueno.
           </p>
           <p>
-            Hace 8 años que soy auditor externo en el sector público, y eso me dejó una costumbre: no doy nada por bueno sin evidencia. El código de mis
+            Tengo 8 años como auditor externo en el sector público. El código de mis
             proyectos se comparte a pedido, bajo NDA.
           </p>
           <p>
@@ -90,7 +90,7 @@ export default async function SectionPage({ params }: Props) {
         <dl className="facts">
           <div>
             <dt>Formación</dt>
-            <dd>Desarrollo Full Stack (UTN). Licenciatura en Ciberdefensa en curso (FADENA).</dd>
+            <dd>Desarrollo Full Stack (UTN). Licenciatura en Ciberdefensa (FADENA), en pausa.</dd>
           </div>
           <div>
             <dt>Stack</dt>
