@@ -11,10 +11,10 @@ export default function ContactSection() {
           <h2 className="h2" id="t-contacto">
             Contacto
           </h2>
-          <p>Escribime con el nombre de la app y su stack, y te propongo un alcance por escrito.</p>
+          <p>Contame qué app querés probar o construir y con qué tecnologías, y te propongo un alcance por escrito.</p>
           <div className="acts">
             <a className="btn" href={reviewMailto()}>
-              Pedir una revisión
+              Contame tu proyecto
             </a>
             <a className="lnk" href={`mailto:${CONTACT_EMAIL}`}>
               {CONTACT_EMAIL}

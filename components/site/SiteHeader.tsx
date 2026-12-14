@@ -15,7 +15,7 @@ export default function SiteHeader() {
           <Link href="/#contacto">Contacto</Link>
           <ThemeToggle />
           <a className="pill" href={reviewMailto()}>
-            Pedir una revisión
+            Contame tu proyecto
           </a>
         </nav>
       </div>

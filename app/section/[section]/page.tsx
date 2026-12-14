@@ -19,7 +19,7 @@ const isSection = (value: string): value is Section => (SECTIONS as readonly str
 const META: Record<Section, { title: string; description: string; canonical: string }> = {
   about: {
     title: "Sobre mí | Franco Villagra",
-    description: "Franco Villagra: desarrollador orientado a ciberseguridad, con 8 años como auditor gubernamental.",
+    description: "Franco Villagra: pentester web y desarrollador full stack, con 8 años como auditor gubernamental.",
     canonical: "/section/about",
   },
   projects: {
@@ -29,7 +29,7 @@ const META: Record<Section, { title: string; description: string; canonical: str
   },
   cv: {
     title: "CV | Franco Villagra",
-    description: "Currículum de Franco Villagra, desarrollador orientado a ciberseguridad, en PDF.",
+    description: "Currículum de Franco Villagra, pentester web y desarrollador full stack, en PDF.",
     canonical: "/section/cv",
   },
 };
@@ -75,7 +75,7 @@ export default async function SectionPage({ params }: Props) {
         <h1 className="h2">Sobre mí</h1>
         <div className="prose">
           <p>
-            Soy desarrollador orientado a ciberseguridad. Construyo con TypeScript/Next.js y Python/FastAPI, con la seguridad como
+            Soy pentester web y desarrollador full stack. Pruebo la seguridad de aplicaciones web con técnicas de hacking ético y construyo con TypeScript/Next.js y Python/FastAPI, con la seguridad como
             requisito en todo el ciclo de vida del software (SDLC), y pruebo lo que construyo antes de darlo por bueno.
           </p>
           <p>

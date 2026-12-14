@@ -2,24 +2,24 @@ import { reviewMailto } from "@/lib/contact";
 
 const STEPS = [
   {
-    title: "Alcance por escrito",
-    text: "Se acuerda qué se revisa y cómo. Acceso de solo lectura al repositorio y NDA si lo piden. No hago pruebas sobre producción sin autorización escrita.",
+    title: "Alcance y autorización por escrito",
+    text: "Acordamos qué se prueba, cómo y cuándo. Sin la autorización escrita del dueño de la app no hago ninguna prueba. NDA si lo piden.",
   },
   {
-    title: "Revisión",
-    text: "Código, configuración y dependencias, incluidas las políticas RLS de Supabase.",
+    title: "Reconocimiento",
+    text: "Mapeo lo que la app deja ver desde afuera: páginas, rutas de la API, subdominios y tecnologías.",
+  },
+  {
+    title: "Pruebas",
+    text: "Busco las fallas más comunes y graves de la web (OWASP Top 10): accesos indebidos, inyecciones, sesiones débiles y datos expuestos. Cada falla se confirma con una prueba controlada.",
   },
   {
     title: "Informe",
-    text: "Cada hallazgo con su gravedad, la evidencia, el impacto y cómo corregirlo, más un plan de corrección ordenado por prioridad.",
+    text: "Cada hallazgo con su gravedad, la evidencia, el impacto y cómo corregirlo, ordenado por prioridad, más una llamada de 30 minutos para repasarlo.",
   },
   {
-    title: "Llamada de devolución",
-    text: "30 minutos para repasar el informe con quien lo va a corregir.",
-  },
-  {
-    title: "Verificación de las correcciones (opcional)",
-    text: "Compruebo que lo corregido funciona.",
+    title: "Corrección y verificación",
+    text: "Te ayudo a corregir y vuelvo a probar que cada falla quedó cerrada.",
   },
 ];
 
@@ -29,21 +29,23 @@ export default function ServiceSection() {
       <div className="wrap sv">
         <div className="sv-head">
           <p className="folio" aria-hidden="true">
-            Fs. 2 · Procedimiento
+            Fs. 2 · Servicios
           </p>
           <h2 className="h2" id="t-servicio">
-            Revisión de seguridad express
+            Prueba de penetración web
           </h2>
           <p className="sv-lead">
-            Para apps hechas con Next.js, Supabase y Vercel. Reviso el código, la configuración (incluidas las políticas RLS de
-            Supabase) y las dependencias, y entrego un informe priorizado en 3 a 5 días hábiles.
+            Pongo a prueba tu app web con técnicas de hacking ético y te entrego cada falla con su solución. El informe llega en 3 a
+            5 días hábiles.
           </p>
           <p className="sv-sample">
-            Es una revisión acotada: no reemplaza una auditoría de cumplimiento ni un test de penetración completo.
+            <strong>Desarrollo seguro.</strong> También construyo apps con Next.js, FastAPI y Supabase, con la seguridad pensada
+            desde el diseño: inicio de sesión, permisos por rol y datos protegidos.
           </p>
+          <p className="sv-sample">Pruebo solo lo que está dentro del alcance acordado, y nunca sobre sistemas sin permiso de su dueño.</p>
           <div className="acts">
             <a className="btn" href={reviewMailto()}>
-              Pedir una revisión
+              Contame tu proyecto
             </a>
           </div>
         </div>
