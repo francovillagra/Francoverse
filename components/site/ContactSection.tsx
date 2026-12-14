@@ -5,6 +5,9 @@ export default function ContactSection() {
     <section className="sec band-dark" id="contacto" aria-labelledby="t-contacto">
       <div className="wrap ct">
         <div className="ct-main">
+          <p className="folio" aria-hidden="true">
+            Fs. 4 · Contacto
+          </p>
           <h2 className="h2" id="t-contacto">
             Contacto
           </h2>

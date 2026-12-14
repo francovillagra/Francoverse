@@ -12,63 +12,72 @@
 :root,
 html.t-day {
   color-scheme: light;
-  --papel: #F5F7FA;
-  --papel2: #E8EDF4;
-  --barra: #E1EEE5;
-  --tinta: #17263D;
-  --tinta2: #4A5A72;
-  --accion: #2A59A8;
-  --sobre-accion: #F5F7FA;
-  --ok: #1F6B47;
-  --rojo: #B8302A;
-  --linea2: #BAC5D4;
-  --band-bg: #17263D;
-  --band-fg: #F5F7FA;
-  --band-fg2: #C5CEDA;
-  --band-linea: #36485F;
-  --band-btn-bg: #F5F7FA;
-  --band-btn-fg: #17263D;
+  --papel: #F3EFE4;
+  --papel2: #E9E2CF;
+  --manila: #E6D6AC;
+  --barra: #EDE7D6;
+  --tinta: #1B2438;
+  --tinta2: #535A68;
+  --accion: #23479A;
+  --sobre-accion: #F3EFE4;
+  --ok: #1E6644;
+  --rojo: #AE2E28;
+  --sello: #5B3C93;
+  --margen: #C98A84;
+  --linea2: #C9BEA3;
+  --band-bg: #1B2438;
+  --band-fg: #F3EFE4;
+  --band-fg2: #C9CCD3;
+  --band-linea: #3A4559;
+  --band-btn-bg: #F3EFE4;
+  --band-btn-fg: #1B2438;
 }
 
 html.t-night {
   color-scheme: dark;
-  --papel: #0F1621;
-  --papel2: #172131;
-  --barra: #14261F;
-  --tinta: #D3DAE6;
-  --tinta2: #9BA9BC;
-  --accion: #8DB2F0;
-  --sobre-accion: #0D1522;
+  --papel: #15171C;
+  --papel2: #1D2027;
+  --manila: #2B271C;
+  --barra: #191C22;
+  --tinta: #E4DDCB;
+  --tinta2: #A7A294;
+  --accion: #9DB7F0;
+  --sobre-accion: #121419;
   --ok: #6CC99A;
   --rojo: #F08C80;
-  --linea2: #34455E;
-  --band-bg: #0A0F17;
-  --band-fg: #D3DAE6;
-  --band-fg2: #A9B6C8;
-  --band-linea: #26354B;
-  --band-btn-bg: #8DB2F0;
-  --band-btn-fg: #0D1522;
+  --sello: #BDA2F0;
+  --margen: #6E4B49;
+  --linea2: #3B3F48;
+  --band-bg: #0E1014;
+  --band-fg: #E4DDCB;
+  --band-fg2: #B3AEA0;
+  --band-linea: #2A2E36;
+  --band-btn-bg: #9DB7F0;
+  --band-btn-fg: #121419;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not(.t-day):not(.t-night) {
     color-scheme: dark;
-    --papel: #0F1621;
-    --papel2: #172131;
-    --barra: #14261F;
-    --tinta: #D3DAE6;
-    --tinta2: #9BA9BC;
-    --accion: #8DB2F0;
-    --sobre-accion: #0D1522;
+    --papel: #15171C;
+    --papel2: #1D2027;
+    --manila: #2B271C;
+    --barra: #191C22;
+    --tinta: #E4DDCB;
+    --tinta2: #A7A294;
+    --accion: #9DB7F0;
+    --sobre-accion: #121419;
     --ok: #6CC99A;
     --rojo: #F08C80;
-    --linea2: #34455E;
-    --band-bg: #0A0F17;
-    --band-fg: #D3DAE6;
-    --band-fg2: #A9B6C8;
-    --band-linea: #26354B;
-    --band-btn-bg: #8DB2F0;
-    --band-btn-fg: #0D1522;
+    --sello: #BDA2F0;
+    --margen: #6E4B49;
+    --linea2: #3B3F48;
+    --band-bg: #0E1014;
+    --band-fg: #E4DDCB;
+    --band-fg2: #B3AEA0;
+    --band-linea: #2A2E36;
+    --band-btn-bg: #9DB7F0;
+    --band-btn-fg: #121419;
   }
 }
 
@@ -143,32 +152,34 @@ html.t-night .theme .knob { transform: translateX(16px); background: var(--sobre
 .role { margin-top: 18px; font-size: 22px; font-weight: 500; font-stretch: 92%; line-height: 1.25; }
 .lead { margin-top: 28px; font-size: 19px; line-height: 1.55; max-width: 34em; }
 .acts { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; background: var(--accion); color: var(--sobre-accion); font-size: 16px; font-weight: 600; text-decoration: none; border-radius: 3px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; background: var(--accion); color: var(--sobre-accion); font-size: 16px; font-weight: 600; text-decoration: none; border-radius: 2px; box-shadow: 3px 3px 0 var(--tinta); }
+.band-dark .btn { box-shadow: 3px 3px 0 var(--band-linea); }
 .fv a.btn { color: var(--sobre-accion); }
 .btn:hover { filter: brightness(0.9); }
 html.t-night .btn:hover { filter: brightness(1.1); }
 .fv a.lnk { font-size: 16px; font-weight: 600; color: var(--accion); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; padding: 12px 0; }
 .fv a.lnk:hover { text-decoration-thickness: 3px; }
-.note { margin-top: 36px; font-size: 15px; line-height: 1.5; color: var(--tinta2); max-width: 30em; }
+.note { margin-top: 36px; padding-left: 16px; border-left: 2px solid var(--sello); font-size: 15px; line-height: 1.5; color: var(--tinta2); max-width: 30em; }
 
 /* Ejemplo de hallazgo, con el antes y el después. */
-.panel { background: var(--papel2); border: 1px solid var(--linea2); border-radius: 4px; }
+/* La foja del hallazgo: una hoja suelta sobre otras, con el margen rojo del papel de oficio. */
+.panel { background: var(--papel); border: 1px solid var(--linea2); border-radius: 2px; box-shadow: 6px 6px 0 -1px var(--papel2), 6px 6px 0 0 var(--linea2), 12px 12px 0 -1px var(--papel2), 12px 12px 0 0 var(--linea2); }
 .panel-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding: 12px 16px 12px 24px; border-bottom: 1px solid var(--linea2); }
 .panel-top p { font-size: 15px; font-weight: 600; }
 .seg { display: inline-flex; border: 1.5px solid var(--tinta2); border-radius: 3px; overflow: hidden; }
 .seg button { appearance: none; border: 0; background: transparent; color: var(--tinta); font-family: inherit; font-size: 15px; font-weight: 600; min-height: 44px; padding: 0 20px; cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--accion); color: var(--sobre-accion); }
 .panel-body { display: grid; grid-template-columns: 64px minmax(0, 1fr); }
-.margin { border-right: 1px solid var(--linea2); display: flex; justify-content: center; padding-top: 22px; }
+.margin { border-right: 2px solid var(--margen); display: flex; justify-content: center; padding-top: 22px; }
 .margin svg { display: block; }
-.f { padding: 24px 24px 28px; min-height: 612px; }
+.f { position: relative; padding: 24px 24px 28px; min-height: 612px; }
 .f-title { font-size: 23px; font-weight: 700; font-stretch: 88%; line-height: 1.22; }
 .f-status { margin-top: 10px; font-size: 15px; font-weight: 600; }
 .is-before .f-status { color: var(--rojo); }
 .is-after .f-status { color: var(--ok); }
-.f-label { margin-top: 22px; font-size: 14px; font-weight: 600; color: var(--tinta2); }
+.f-label { margin-top: 22px; font-family: var(--font-maquina), ui-monospace, monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta2); }
 .f-text { margin-top: 4px; font-size: 16px; line-height: 1.5; max-width: 38em; }
-.code { margin-top: 8px; padding: 14px 16px; background: var(--papel); border: 1px solid var(--linea2); border-radius: 3px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; line-height: 1.65; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--tinta); }
+.code { margin-top: 8px; padding: 14px 16px; background: var(--papel2); border: 1px solid var(--linea2); border-radius: 2px; font-family: var(--font-maquina), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; line-height: 1.65; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--tinta); }
 .bad { text-decoration: underline; text-decoration-color: var(--rojo); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .panel-foot { margin-top: 14px; font-size: 14px; line-height: 1.5; color: var(--tinta2); }
 
@@ -206,7 +217,7 @@ html.t-night .btn:hover { filter: brightness(1.1); }
 .sv-sample + .sv-sample { margin-top: 12px; }
 .steps { flex: 1.5 1 420px; min-width: 0; border-bottom: 1px solid var(--linea2); }
 .step { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0 8px; padding: 22px 0 24px; border-top: 1px solid var(--linea2); }
-.step .n { font-size: 44px; font-weight: 800; font-stretch: 70%; line-height: 1; color: var(--accion); }
+.step .n { font-family: var(--font-maquina), ui-monospace, monospace; font-size: 26px; font-weight: 700; line-height: 1.1; color: var(--sello); }
 .step h3 { font-size: 21px; font-weight: 700; font-stretch: 88%; line-height: 1.25; padding-top: 2px; }
 .step p { margin-top: 6px; font-size: 16.5px; line-height: 1.55; max-width: 36em; }
 
@@ -217,14 +228,17 @@ html.t-night .btn:hover { filter: brightness(1.1); }
 .row:nth-child(odd) { background: var(--barra); }
 .row-name { flex: 1 1 220px; max-width: 300px; min-width: 0; }
 .row-name :is(h2, h3) { font-size: 28px; font-weight: 700; font-stretch: 80%; line-height: 1.1; }
-.stack { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--tinta2); }
+.stack { margin-top: 10px; font-family: var(--font-maquina), ui-monospace, monospace; font-size: 14px; line-height: 1.5; color: var(--tinta2); }
 .row-body { flex: 3 1 420px; min-width: 0; }
 .row-body > p { font-size: 17px; line-height: 1.55; max-width: 38em; }
 .proofs { margin-top: 18px; display: grid; gap: 8px; }
 .row .acts { margin-top: 24px; }
 /* Captura de la demo: enlaza a la demo misma. */
-.shot { display: block; margin-top: 24px; max-width: 560px; border: 1px solid var(--linea2); border-radius: 6px; overflow: hidden; background: var(--papel); }
+.shot { position: relative; display: block; margin-top: 28px; max-width: 560px; border: 1px solid var(--linea2); border-radius: 2px; background: var(--papel); padding: 8px; box-shadow: 5px 5px 0 var(--linea2); }
 .shot img { display: block; width: 100%; height: auto; }
+/* Un clip de papel, como la foto abrochada a la foja del anexo. */
+.shot::before { content: ""; position: absolute; z-index: 1; top: -20px; left: 34px; width: 20px; height: 54px; transform: rotate(-6deg); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 64'%3E%3Cpath d='M4 52V12a8 8 0 0 1 16 0v38a5 5 0 0 1-10 0V18' fill='none' stroke='%238A8D94' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / contain; pointer-events: none; }
+.shot:hover { box-shadow: 7px 7px 0 var(--linea2); }
 .shot:focus-visible { outline: 2px solid var(--accion); outline-offset: 3px; }
 .proofs li { position: relative; padding-left: 32px; font-size: 16px; line-height: 1.45; }
 .proofs svg { position: absolute; left: 0; top: 1px; }
@@ -249,3 +263,52 @@ html.t-night .btn:hover { filter: brightness(1.1); }
 .facts dt { font-size: 15px; font-weight: 600; color: var(--tinta2); }
 .facts dd { margin: 0; font-size: 17px; line-height: 1.5; }
 @media (max-width: 520px) { .facts div { grid-template-columns: minmax(0, 1fr); } }
+
+/* ==========================================================================
+   Legajo: la carátula, los folios, los anexos y los sellos
+   ========================================================================== */
+.mono { font-family: var(--font-maquina), ui-monospace, monospace; }
+
+/* Carátula de la portada, con la pestaña de la carpeta y una pila de hojas atrás. */
+.caratula { position: relative; margin-top: 30px; padding: 26px 26px 22px; background: var(--manila); border: 1.5px solid var(--tinta); border-radius: 0 4px 4px 4px; box-shadow: 6px 6px 0 var(--linea2); }
+.caratula::before { content: ""; position: absolute; top: -29px; left: -1.5px; width: 150px; height: 29px; background: var(--manila); border: 1.5px solid var(--tinta); border-bottom: 0; border-radius: 10px 10px 0 0; }
+.exp { font-family: var(--font-maquina), ui-monospace, monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta2); margin-bottom: 14px; }
+.caratula .h1 { font-size: clamp(48px, 6vw, 76px); padding-right: 64px; }
+.caratula .role { margin-top: 12px; }
+.cara-fields { margin: 22px 0 0; border-top: 1px dashed var(--tinta2); }
+.cara-fields div { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 2px 14px; padding: 9px 0; border-bottom: 1px dashed var(--tinta2); }
+.cara-fields dt { font-family: var(--font-maquina), ui-monospace, monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta2); padding-top: 2px; }
+.cara-fields dd { margin: 0; font-size: 15.5px; line-height: 1.45; }
+@media (max-width: 420px) { .cara-fields div { grid-template-columns: minmax(0, 1fr); } }
+
+/* Sello redondo en tinta violeta. */
+.stamp-round { position: absolute; top: -34px; right: 6px; width: 112px; height: 112px; transform: rotate(14deg); opacity: 0.88; pointer-events: none; }
+.stamp-round circle { fill: none; stroke: var(--sello); stroke-width: 2.6; }
+.stamp-round circle + circle { stroke-width: 1.4; }
+.stamp-round text { fill: var(--sello); font-family: var(--font-maquina), ui-monospace, monospace; font-weight: 700; }
+.stamp-ring { font-size: 13.4px; letter-spacing: 1.4px; }
+.stamp-mid { font-size: 26px; }
+.stamp-small { font-size: 11px; letter-spacing: 2px; }
+html.t-day .stamp-round, html:not(.t-night) .stamp-round { mix-blend-mode: multiply; }
+
+/* Sello rectangular que se estampa al pasar a "Después". */
+.stamp-box { position: absolute; right: 24px; bottom: 26px; display: inline-block; padding: 8px 14px; border: 4px double var(--ok); color: var(--ok); font-family: var(--font-maquina), ui-monospace, monospace; font-size: 22px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; transform: rotate(-8deg); opacity: 0.9; pointer-events: none; }
+.is-after .stamp-box { animation: estampar 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) 0.35s both; }
+@keyframes estampar { from { transform: rotate(-8deg) scale(1.9); opacity: 0; } to { transform: rotate(-8deg) scale(1); opacity: 0.9; } }
+@media (prefers-reduced-motion: reduce) { .is-after .stamp-box { animation: none; } }
+
+/* Número de foja en el panel del hallazgo. */
+.fs { font-family: var(--font-maquina), ui-monospace, monospace; font-weight: 700; color: var(--sello); margin-right: 6px; }
+
+/* Folio de cada sección y rótulo de cada anexo. */
+.folio { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font-family: var(--font-maquina), ui-monospace, monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sello); }
+.folio::before { content: ""; width: 32px; border-top: 2px solid currentColor; }
+.band-dark .folio { color: var(--band-fg2); }
+.annex { margin-bottom: 8px; font-family: var(--font-maquina), ui-monospace, monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sello); }
+.fin { font-family: var(--font-maquina), ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* En pantallas anchas, el margen y los agujeros del bibliorato a la izquierda. */
+@media (min-width: 1440px) {
+  .fv::before { content: ""; position: fixed; top: 0; bottom: 0; left: 64px; border-left: 1.5px solid var(--margen); pointer-events: none; z-index: 5; }
+  .fv::after { content: ""; position: fixed; left: 22px; top: calc(50% - 70px); width: 18px; height: 140px; background: radial-gradient(circle at 9px 9px, var(--papel2) 6px, var(--linea2) 7px, transparent 7.5px) 0 0 / 18px 122px repeat-y; pointer-events: none; z-index: 5; }
+}

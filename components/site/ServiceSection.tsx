@@ -28,6 +28,9 @@ export default function ServiceSection() {
     <section className="sec band" id="servicio" aria-labelledby="t-servicio">
       <div className="wrap sv">
         <div className="sv-head">
+          <p className="folio" aria-hidden="true">
+            Fs. 2 · Procedimiento
+          </p>
           <h2 className="h2" id="t-servicio">
             Revisión de seguridad express
           </h2>
@@ -48,7 +51,7 @@ export default function ServiceSection() {
           {STEPS.map((step, index) => (
             <li className="step" key={step.title}>
               <span className="n" aria-hidden="true">
-                {index + 1}
+                {String(index + 1).padStart(2, "0")}.
               </span>
               <div>
                 <h3>{step.title}</h3>

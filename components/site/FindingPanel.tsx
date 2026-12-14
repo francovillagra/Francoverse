@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { CrossMark, TickMark } from "./Marks";
+import { BoxStamp } from "./Stamp";
 
 // Pasado este tiempo el ejemplo pasa solo de "Antes" a "Después", una única vez; si la persona toca un botón, deja de hacerlo.
 const AUTO_FLIP_MS = 2400;
@@ -30,7 +31,9 @@ export default function FindingPanel() {
     <>
       <div className={`panel ${after ? "is-after" : "is-before"}`}>
         <div className="panel-top">
-          <p>Un hallazgo real</p>
+          <p>
+            <span className="fs">Fs. 1</span> Un hallazgo real
+          </p>
           <div className="seg" role="group" aria-label="Estado del hallazgo">
             <button type="button" aria-pressed={!after} onClick={() => show(false)}>
               Antes
@@ -46,6 +49,7 @@ export default function FindingPanel() {
             <TickMark width={46} height={43} className="tick only-after" />
           </div>
           <div className="f">
+            <BoxStamp className="only-after">Corregido</BoxStamp>
             <h2 className="f-title">Una sola petición podía dejar sin respuesta al detector (ReDoS)</h2>
             <p className="f-status only-before">Abierto, gravedad alta</p>
             <p className="f-status only-after">Corregido y verificado</p>

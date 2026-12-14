@@ -23,8 +23,10 @@ export interface Project {
   /** Comprobaciones verificadas en el código, el CI o producción. Solo lo que hoy se puede demostrar. */
   proofs?: string[];
   image?: string;
-  /** Captura de la demo en línea (960 × 600), solo cuando demo === "live". */
+  /** Captura de la demo en línea o de la página del proyecto (960 × 600). */
   shot?: { src: string; alt: string };
+  /** Página pública del proyecto cuando no hay una demo con pantalla (por ejemplo, una API). */
+  site?: { url: string; label: string };
 }
 
 const projects: Project[] = [
@@ -100,12 +102,13 @@ const projects: Project[] = [
     description: "API REST con autenticación JWT, rate limiting y bcrypt. Registro, login, logout que revoca la sesión y rutas protegidas por rol. Documentación con ejemplos de uso.",
     summary: "API de registro e inicio de sesión: contraseñas con bcrypt, tokens JWT, límite de pedidos y rutas protegidas por rol. Al cerrar sesión, la sesión se revoca.",
     technologies: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "JWT", "Redis", "Zod"],
-    // Sin demo: es una API sin interfaz, y la dirección que se enlazaba antes no era la del proyecto.
+    // Sin demo por ahora: es una API sin pantalla. Cuando tenga su demo para clientes, se suman `site` y `shot`.
     demo: "none",
     proofs: [
       "Refresh tokens con rotación y detección de reuso",
       "RLS activo en las 4 tablas de la base",
       "Pruebas de integración contra PostgreSQL real en el CI",
+      "API publicada y respondiendo en línea",
     ],
     image: "/projects/auth-api-card.svg",
   },

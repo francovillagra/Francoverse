@@ -2,12 +2,16 @@ import projects, { type Project } from "@/data/projects";
 import { codeAccessMailto } from "@/lib/contact";
 import { OpenMark, TickMark } from "./Marks";
 
-function ProjectRow({ project, as: Title }: { project: Project; as: "h2" | "h3" }) {
-  const { title, summary, technologies, proofs = [], demo, liveUrl, shot } = project;
+function ProjectRow({ project, as: Title, annex }: { project: Project; as: "h2" | "h3"; annex: string }) {
+  const { title, summary, technologies, proofs = [], demo, liveUrl, shot, site } = project;
+  // La captura enlaza a la demo si funciona; si no hay demo, a la página pública del proyecto.
+  const demoUrl = demo === "live" ? liveUrl : undefined;
+  const shotUrl = demoUrl ?? site?.url;
 
   return (
     <article className="row">
       <div className="row-name">
+        <p className="annex">Anexo {annex}</p>
         <Title>{title}</Title>
         <p className="stack">{technologies.join(", ")}</p>
       </div>
@@ -34,20 +38,27 @@ function ProjectRow({ project, as: Title }: { project: Project; as: "h2" | "h3" 
             </li>
           )}
         </ul>
-        {demo === "live" && liveUrl && shot && (
-          <a className="shot" href={liveUrl} target="_blank" rel="noopener noreferrer">
+        {shotUrl && shot && (
+          <a className="shot" href={shotUrl} target="_blank" rel="noopener noreferrer">
             {/* El sitio se exporta como archivos estáticos: no hay optimizador de imágenes, la captura ya va en WebP. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={shot.src} alt={shot.alt} width={960} height={600} loading="lazy" decoding="async" />
-            <span className="sr"> (abre la demo en una pestaña nueva)</span>
+            <span className="sr"> (se abre en una pestaña nueva)</span>
           </a>
         )}
         <div className="acts">
-          {demo === "live" && liveUrl && (
-            <a className="btn" href={liveUrl} target="_blank" rel="noopener noreferrer">
+          {demoUrl ? (
+            <a className="btn" href={demoUrl} target="_blank" rel="noopener noreferrer">
               Ver demo
               <span className="sr"> (se abre en una pestaña nueva)</span>
             </a>
+          ) : (
+            site && (
+              <a className="btn" href={site.url} target="_blank" rel="noopener noreferrer">
+                {site.label}
+                <span className="sr"> (se abre en una pestaña nueva)</span>
+              </a>
+            )
           )}
           <a className="lnk" href={codeAccessMailto(title)}>
             Pedir acceso al código
@@ -63,14 +74,22 @@ export default function ProjectsSection({ headingAs: Heading = "h2" }: { heading
   return (
     <section className="sec" id="proyectos" aria-labelledby="t-proyectos">
       <div className="wrap">
+        <p className="folio" aria-hidden="true">
+          Fs. 3 · Anexos
+        </p>
         <Heading className="h2" id="t-proyectos">
           Proyectos
         </Heading>
         <p className="pr-lead">Cada afirmación lleva su comprobación. El código se comparte a pedido, bajo NDA.</p>
         <div className="rows">
           {/* Los títulos de cada proyecto bajan un nivel respecto del de la sección (h1 → h2, h2 → h3). */}
-          {projects.map((project) => (
-            <ProjectRow key={project.id} project={project} as={Heading === "h1" ? "h2" : "h3"} />
+          {projects.map((project, index) => (
+            <ProjectRow
+              key={project.id}
+              project={project}
+              as={Heading === "h1" ? "h2" : "h3"}
+              annex={String.fromCharCode(65 + index)}
+            />
           ))}
         </div>
         <p className="legend">
