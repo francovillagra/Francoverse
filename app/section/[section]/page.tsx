@@ -19,7 +19,7 @@ const isSection = (value: string): value is Section => (SECTIONS as readonly str
 const META: Record<Section, { title: string; description: string; canonical: string }> = {
   about: {
     title: "Sobre mí | Franco Villagra",
-    description: "Franco Villagra: desarrollador orientado a ciberseguridad, con 8 años como auditor externo en el sector público.",
+    description: "Franco Villagra: desarrollador orientado a ciberseguridad, con 8 años como auditor gubernamental.",
     canonical: "/section/about",
   },
   projects: {
@@ -79,7 +79,7 @@ export default async function SectionPage({ params }: Props) {
             requisito en todo el ciclo de vida del software (SDLC), y pruebo lo que construyo antes de darlo por bueno.
           </p>
           <p>
-            Tengo 8 años como auditor externo en el sector público. El código de mis
+            8 años como auditor gubernamental. El código de mis
             proyectos se comparte a pedido, bajo NDA.
           </p>
           <p>

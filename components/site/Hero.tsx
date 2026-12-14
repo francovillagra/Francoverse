@@ -21,7 +21,7 @@ export default function Hero() {
             </div>
             <div>
               <dt>Antecedentes</dt>
-              <dd>8 años de auditoría externa en el sector público</dd>
+              <dd>8 años como auditor gubernamental</dd>
             </div>
             <div>
               <dt>Estado</dt>
