@@ -102,8 +102,8 @@ const projects: Project[] = [
     description: "API REST con autenticación JWT, rate limiting y bcrypt. Registro, login, logout que revoca la sesión y rutas protegidas por rol. Documentación con ejemplos de uso.",
     summary: "API de registro e inicio de sesión: contraseñas con bcrypt, tokens JWT, límite de pedidos y rutas protegidas por rol. Al cerrar sesión, la sesión se revoca.",
     technologies: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "JWT", "Redis", "Zod"],
-    // Sin demo por ahora: es una API sin pantalla. Cuando tenga su demo para clientes, se suman `site` y `shot`.
-    demo: "none",
+    demo: "live", // demo para clientes con una tienda inventada, sin cuenta ni base de datos
+    liveUrl: "https://auth-api-security.vercel.app/demo",
     proofs: [
       "Refresh tokens con rotación y detección de reuso",
       "RLS activo en las 4 tablas de la base",
@@ -111,6 +111,10 @@ const projects: Project[] = [
       "API publicada y respondiendo en línea",
     ],
     image: "/projects/auth-api-card.svg",
+    shot: {
+      src: "/projects/auth-api-demo.webp",
+      alt: "Demo de Auth API: Ana inicia sesión en una tienda inventada, recibe un pase de 15 minutos y una llave de un solo uso, y al lado se explica qué hizo el sistema.",
+    },
   },
 ];
 
