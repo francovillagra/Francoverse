@@ -3,6 +3,10 @@
  * chequeos que ofrece: se pueden verificar con https://web-vulnerability-scanner-red.vercel.app.
  */
 
+// Contador de visitas de Cloudflare (lib/analytics.ts): el script sale de este host y envía las visitas al otro.
+const CF_SCRIPT = "https://static.cloudflareinsights.com";
+const CF_CONNECT = "https://cloudflareinsights.com";
+
 export interface HeaderEntry {
   key: string;
   value: string;
@@ -15,8 +19,8 @@ export interface HeaderEntry {
  */
 export function contentSecurityPolicy(scriptHashes?: readonly string[]): string {
   const scriptSrc = scriptHashes
-    ? ["'self'", ...scriptHashes.map((h) => `'${h}'`)].join(" ")
-    : "'self' 'unsafe-inline'";
+    ? ["'self'", CF_SCRIPT, ...scriptHashes.map((h) => `'${h}'`)].join(" ")
+    : `'self' 'unsafe-inline' ${CF_SCRIPT}`;
   return [
     "default-src 'self'",
     // Next.js y next-themes insertan scripts en línea (hidratación y tema inicial). Con nonce habría
@@ -25,8 +29,9 @@ export function contentSecurityPolicy(scriptHashes?: readonly string[]): string 
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data:",
     "font-src 'self'",
-    // Vercel Web Analytics envía las métricas al mismo origen (/_vercel/insights).
-    "connect-src 'self'",
+    // Vercel Web Analytics envía las métricas al mismo origen (/_vercel/insights); el contador de Cloudflare, a
+    // cloudflareinsights.com.
+    `connect-src 'self' ${CF_CONNECT}`,
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
