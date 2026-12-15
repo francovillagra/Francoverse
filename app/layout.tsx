@@ -7,6 +7,7 @@ import ThemeProvider from "@/components/providers/ThemeProvider";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import { SITE_URL, STATIC_EXPORT } from "@/lib/site-url";
+import { CF_BEACON_SRC, CF_WEB_ANALYTICS_TOKEN } from "@/lib/analytics";
 
 // Una sola familia, con eje de ancho (wdth): los títulos usan la versión angosta y el texto, la normal.
 const archivo = Archivo({
@@ -113,6 +114,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </ThemeProvider>
         {/* Vercel Web Analytics solo existe en Vercel: en el sitio estático no se carga. */}
         {!STATIC_EXPORT && <Analytics />}
+        {/* Contador de visitas privado (Cloudflare Web Analytics): solo en el sitio publicado en Cloudflare. */}
+        {STATIC_EXPORT && CF_WEB_ANALYTICS_TOKEN && (
+          <script defer src={CF_BEACON_SRC} data-cf-beacon={JSON.stringify({ token: CF_WEB_ANALYTICS_TOKEN })} />
+        )}
       </body>
     </html>
   );
