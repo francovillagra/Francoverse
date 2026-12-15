@@ -35,8 +35,8 @@ export default function ServiceSection() {
             Prueba de penetración web
           </h2>
           <p className="sv-lead">
-            Pongo a prueba tu app web con técnicas de hacking ético y te entrego cada falla con su solución. El informe llega en 3 a
-            5 días hábiles.
+            Pongo a prueba tu app web con técnicas de hacking ético y te entrego cada falla con su solución. El informe llega en 7
+            días hábiles.
           </p>
           <p className="sv-sample">
             <strong>Desarrollo seguro.</strong> También construyo apps con Next.js, FastAPI y Supabase, con la seguridad pensada
