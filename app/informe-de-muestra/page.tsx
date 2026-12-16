@@ -18,7 +18,7 @@ const FINDINGS: Finding[] = [
   { id: "H-01", sev: "Media", title: "Los despliegues de prueba usaban los secretos y la base de producción", effort: "S", status: "Corregido el 16/12/2026" },
   { id: "H-02", sev: "Baja", title: "El login tarda distinto si el correo existe o no", effort: "S", status: "Abierto" },
   { id: "H-03", sev: "Baja", title: "La API se conecta a la base con el usuario administrador", effort: "M", status: "Abierto" },
-  { id: "H-04", sev: "Baja", title: "Los roles públicos de la base conservan todos los permisos sobre las tablas", effort: "S", status: "Abierto" },
+  { id: "H-04", sev: "Baja", title: "Los roles públicos de la base conservaban todos los permisos sobre las tablas", effort: "S", status: "Corregido el 16/12/2026" },
   { id: "H-05", sev: "Baja", title: "La página de inicio permite scripts en línea en su política de contenido", effort: "S", status: "Abierto" },
   { id: "H-06", sev: "Baja", title: "Dependencias de desarrollo con avisos y el ORM una versión mayor atrás", effort: "M", status: "Abierto" },
   { id: "H-07", sev: "Media", title: "Next.js con 7 avisos de seguridad moderados", effort: "S", status: "Corregido el 15/12/2026" },
@@ -119,7 +119,7 @@ export default function InformeDeMuestraPage() {
           </p>
           <p>
             Lo más importante era que las versiones de prueba tenían a mano las mismas llaves y la misma base que el sistema real (H-01).
-            Se separaron y se cambiaron las llaves de producción el 16/12/2026. Los cinco puntos abiertos son de endurecimiento: no abren
+            Se separaron y se cambiaron las llaves de producción el 16/12/2026. Los cuatro puntos abiertos son de endurecimiento: no abren
             una puerta hoy, pero reducen el daño si algo falla mañana.
           </p>
           <div className="rep-scroll">
@@ -144,15 +144,15 @@ export default function InformeDeMuestraPage() {
                 </tr>
                 <tr>
                   <th scope="row">Baja</th>
-                  <td>5</td>
-                  <td>0</td>
+                  <td>4</td>
+                  <td>1 (H-04)</td>
                 </tr>
               </tbody>
             </table>
           </div>
           <p>
-            Tiempo estimado para cerrar todo lo abierto: entre 1 y 2 días de trabajo de quien conoce el código. El punto que conviene
-            resolver antes de lanzar (H-04) lleva menos de 1 hora.
+            Tiempo estimado para cerrar todo lo abierto: entre 1 y 2 días de trabajo de quien conoce el código. El punto que convenía
+            resolver antes de lanzar (H-04) se corrigió el 16/12/2026.
           </p>
         </section>
 
@@ -183,7 +183,10 @@ export default function InformeDeMuestraPage() {
           <h3 className="rep-h3">Fuera del alcance</h3>
           <ul className="rep-list">
             <li>Ataques de fuerza bruta, denegación de servicio o cualquier prueba que pudiera cortar el servicio.</li>
-            <li>Cambios en la base, en la configuración o en el código. La revisión solo lee y recomienda.</li>
+            <li>
+              Cambios en la base, en la configuración o en el código durante la revisión. La revisión solo lee y recomienda; cada
+              corrección la aprueba el dueño.
+            </li>
             <li>Datos de usuarios: no se leyeron filas de las tablas de usuarios ni de sesiones.</li>
             <li>El frontend de terceros que consuma la API y la infraestructura propia de Vercel, Supabase y Upstash.</li>
           </ul>
@@ -284,7 +287,7 @@ export default function InformeDeMuestraPage() {
               <tbody>
                 <tr>
                   <th scope="row">Antes de lanzar</th>
-                  <td>Quitar a los roles públicos los permisos que no usan.</td>
+                  <td>Quitar a los roles públicos los permisos que no usan. Hecho el 16/12/2026.</td>
                   <td>H-04</td>
                 </tr>
                 <tr>
@@ -400,8 +403,8 @@ const legacy = await prisma.user.findFirst({ where: { email: { equals: email, mo
           </div>
 
           <div className="rep-finding" id="h-04">
-            <h3 className="rep-h3">H-04 · Los roles públicos de la base conservan todos los permisos sobre las tablas</h3>
-            <Meta sev="Baja" effort="S" />
+            <h3 className="rep-h3">H-04 · Los roles públicos de la base conservaban todos los permisos sobre las tablas (corregido)</h3>
+            <Meta sev="Baja" effort="S" status="corregido el 16/12/2026" />
             <ul className="rep-list">
               <li>
                 <strong>Qué se encontró:</strong> las 4 tablas del esquema público tienen Row Level Security activo y ninguna política,
@@ -421,12 +424,21 @@ const legacy = await prisma.user.findFirst({ where: { email: { equals: email, mo
               </li>
               <li>
                 <strong>Recomendación:</strong> quitar esos permisos, porque la API no usa la API pública de Supabase, y cambiar los
-                permisos por defecto para las tablas nuevas:
+                permisos por defecto para las tablas y secuencias nuevas:
               </li>
             </ul>
             <pre className="code">{`revoke all on all tables in schema public from anon, authenticated;
 alter default privileges for role postgres in schema public
-  revoke all on tables from anon, authenticated;`}</pre>
+  revoke all on tables from anon, authenticated;
+alter default privileges for role postgres in schema public
+  revoke all on sequences from anon, authenticated;`}</pre>
+            <ul className="rep-list">
+              <li>
+                <strong>Qué se hizo:</strong> el 16/12/2026 se aplicaron estos cambios en la base de producción. Los roles públicos ya
+                no tienen ningún permiso sobre las 4 tablas y las tablas nuevas no los reciben. El usuario de la API conserva sus permisos
+                y la API sigue respondiendo normalmente.
+              </li>
+            </ul>
           </div>
 
           <div className="rep-finding" id="h-05">
@@ -587,7 +599,10 @@ alter default privileges for role postgres in schema public
           <h3 className="rep-h3">Lo que esta revisión no cubre</h3>
           <ul className="rep-list">
             <li>No es un pentest completo: no hubo pruebas activas contra el sistema publicado, ni fuerza bruta, ni carga.</li>
-            <li>La base se revisó solo con consultas de lectura. No se cambió nada.</li>
+            <li>
+              La base se revisó solo con consultas de lectura. El único cambio en la base fue el arreglo de H-04, aplicado después con
+              autorización del dueño.
+            </li>
             <li>Las variables de entorno de Vercel se revisaron solo por el entorno al que se aplican, sin ver sus valores.</li>
             <li>
               Las cifras de la auditoría completa de dependencias son del 11/12/2026. La auditoría de producción del CI es del 15/12/2026.
