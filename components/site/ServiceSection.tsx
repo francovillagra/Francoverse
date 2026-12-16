@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { reviewMailto } from "@/lib/contact";
 
 const STEPS = [
@@ -47,6 +48,9 @@ export default function ServiceSection() {
             <a className="btn" href={reviewMailto()}>
               Contame tu proyecto
             </a>
+            <Link className="lnk" href="/informe-de-muestra">
+              Ver informe de muestra
+            </Link>
           </div>
         </div>
         <ol className="steps" role="list">
