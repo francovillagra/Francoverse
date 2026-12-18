@@ -11,6 +11,10 @@ export type DemoStatus = "live" | "paused" | "none";
 
 export interface Project {
   id: string;
+  /** Dirección de la página del proyecto: /proyectos/<slug>. */
+  slug: string;
+  /** Una línea corta para la lista de la portada. */
+  line: string;
   title: string;
   description: string;
   /** Texto breve en lenguaje simple: es el que se muestra en la página principal. */
@@ -33,6 +37,8 @@ const projects: Project[] = [
   // Primero y destacado: es la única demo que responde hoy y la puerta de entrada a los servicios.
   {
     id: "p2",
+    slug: "escaner",
+    line: "Revisión básica de seguridad de un sitio, sin registrarse",
     title: "Escáner de vulnerabilidades web",
     featured: true,
     completedAt: '2026-06',
@@ -54,6 +60,8 @@ const projects: Project[] = [
   },
   {
     id: "p3",
+    slug: "mapa",
+    line: "Qué partes de un sitio quedan expuestas a internet",
     title: "Mapa de superficie de ataque",
     featured: true,
     completedAt: '2026-06',
@@ -75,6 +83,8 @@ const projects: Project[] = [
   },
   {
     id: "p4",
+    slug: "detector",
+    line: "Alertas en tiempo real a partir de los logs del servidor",
     title: "Detector de ataques web",
     featured: true,
     completedAt: '2026-06',
@@ -96,6 +106,8 @@ const projects: Project[] = [
   },
   {
     id: "p1",
+    slug: "login",
+    line: "Registro e inicio de sesión protegidos",
     title: "Login seguro",
     featured: true,
     completedAt: '2026-06',

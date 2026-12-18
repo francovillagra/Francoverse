@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { reviewMailto } from "@/lib/contact";
+import Back from "@/components/term/Back";
+import Prompt from "@/components/term/Prompt";
 
 export const metadata: Metadata = {
   title: "Informe de muestra | Franco Villagra",
@@ -50,8 +51,10 @@ function Meta({ sev, effort, status }: { sev: string; effort: string; status?: s
 
 export default function InformeDeMuestraPage() {
   return (
-    <main id="contenido">
-      <article className="wrap page rep">
+    <main id="contenido" className="term">
+      <Back />
+      <Prompt cmd="cat informe-de-muestra.md" />
+      <article className="rep">
         <p className="folio">Anexo · Informe de muestra</p>
         <h1 className="h2">Revisión de seguridad de una API de autenticación</h1>
 
@@ -634,10 +637,10 @@ alter default privileges for role postgres in schema public
         <p className="rep-sign">Franco Villagra · Pentester web y desarrollador full stack</p>
 
         <div className="acts">
-          <a className="btn" href={reviewMailto()}>
+          <Link className="btn" href="/contacto">
             Contame tu proyecto
-          </a>
-          <Link className="lnk" href="/#servicio">
+          </Link>
+          <Link className="lnk" href="/servicio">
             Volver a Servicios
           </Link>
         </div>

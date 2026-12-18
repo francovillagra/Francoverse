@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import ProjectsSection from "@/components/site/ProjectsSection";
+import Back from "@/components/term/Back";
+import Prompt from "@/components/term/Prompt";
+import ProjectList from "@/components/term/ProjectList";
 
 // Estas direcciones existen desde el portfolio anterior (y están en el mapa del sitio y en enlaces ajenos): se
 // mantienen. Las secciones válidas se generan al compilar (necesario para el modo estático) y cualquier otra
@@ -47,20 +49,25 @@ export default async function SectionPage({ params }: Props) {
 
   if (section === "projects") {
     return (
-      <main id="contenido">
-        <ProjectsSection headingAs="h1" />
+      <main id="contenido" className="term">
+        <Back />
+        <h1 className="sr">Proyectos</h1>
+        <Prompt cmd="ls proyectos/" />
+        <ProjectList />
       </main>
     );
   }
 
   if (section === "cv") {
     return (
-      <main id="contenido">
-        <div className="wrap page">
-          <h1 className="h2">CV</h1>
-          <p className="prose">Currículum en PDF, de una página.</p>
-          <div className="acts">
-            <a className="btn" href="/cv-franco-villagra.pdf" download="CV-Franco-Villagra.pdf">
+      <main id="contenido" className="term">
+        <Back />
+        <Prompt cmd="cat cv.md" />
+        <div className="v">
+          <h1>CV</h1>
+          <p>Currículum en PDF, de una página.</p>
+          <div className="btns">
+            <a className="btn fill" href="/cv-franco-villagra.pdf" download="CV-Franco-Villagra.pdf">
               Descargar CV (PDF)
             </a>
           </div>
@@ -70,23 +77,21 @@ export default async function SectionPage({ params }: Props) {
   }
 
   return (
-    <main id="contenido">
-      <div className="wrap page">
-        <h1 className="h2">Sobre mí</h1>
-        <div className="prose">
-          <p>
-            Soy pentester web y desarrollador full stack. Pruebo la seguridad de aplicaciones web con técnicas de hacking ético y construyo con TypeScript/Next.js y Python/FastAPI, con la seguridad como
-            requisito en todo el ciclo de vida del software (SDLC), y pruebo lo que construyo antes de darlo por bueno.
-          </p>
-          <p>
-            8 años como auditor gubernamental. El código de mis
-            proyectos se comparte a pedido, bajo NDA.
-          </p>
-          <p>
-            Practico pentesting web en PortSwigger Web Security Academy y reviso la seguridad de mis propios proyectos: corrijo lo
-            que encuentro y lo documento, con la prueba que demuestra que quedó resuelto.
-          </p>
-        </div>
+    <main id="contenido" className="term">
+      <Back />
+      <Prompt cmd="cat sobre-mi.md" />
+      <div className="v">
+        <h1>Sobre mí</h1>
+        <p>
+          Soy pentester web y desarrollador full stack. Pruebo la seguridad de aplicaciones web con técnicas de hacking ético y construyo
+          con TypeScript/Next.js y Python/FastAPI, con la seguridad como requisito en todo el ciclo de vida del software (SDLC), y pruebo
+          lo que construyo antes de darlo por bueno.
+        </p>
+        <p>8 años como auditor gubernamental. El código de mis proyectos se comparte a pedido, bajo NDA.</p>
+        <p>
+          Practico pentesting web en PortSwigger Web Security Academy y reviso la seguridad de mis propios proyectos: corrijo lo que
+          encuentro y lo documento, con la prueba que demuestra que quedó resuelto.
+        </p>
         <dl className="facts">
           <div>
             <dt>Formación</dt>

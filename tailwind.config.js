@@ -1,7 +1,5 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  // El tema (día o noche) lo decide la clase `t-day` / `t-night` que next-themes pone en <html>.
-  darkMode: ["selector", ".t-night"],
   content: [
     "./app/**/*.{js,ts,jsx,tsx}",
     "./components/**/*.{js,ts,jsx,tsx}",
