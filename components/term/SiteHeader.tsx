@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Socials from "./Socials";
+import ThemeToggle from "./ThemeToggle";
 
 /** La cabecera de todas las páginas. El nombre no es un h1: cada página tiene el suyo. */
 export default function SiteHeader() {
@@ -14,6 +15,7 @@ export default function SiteHeader() {
       <p className="tag">Construyo aplicaciones web seguras y herramientas de seguridad ofensiva y defensiva.</p>
       <span className="avail">Disponible para proyectos</span>
       <Socials />
+      <ThemeToggle />
     </header>
   );
 }
