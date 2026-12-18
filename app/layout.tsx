@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
+import ThemeProvider from "@/components/providers/ThemeProvider";
 import SiteHeader from "@/components/term/SiteHeader";
 import SiteFooter from "@/components/term/SiteFooter";
 import { SITE_URL, STATIC_EXPORT } from "@/lib/site-url";
@@ -24,10 +25,9 @@ const display = Space_Grotesk({
   display: "swap",
 });
 
-// Un solo modo, oscuro: la barra del navegador en el móvil toma el mismo fondo.
+// Color de la barra del navegador en el móvil: el del modo oscuro, que es el que se ve al entrar.
 export const viewport: Viewport = {
   themeColor: "#050706",
-  colorScheme: "dark",
 };
 
 export const metadata: Metadata = {
@@ -98,16 +98,19 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es">
+    // next-themes pone la clase del modo en <html> antes de pintar: de ahí `suppressHydrationWarning`.
+    <html lang="es" suppressHydrationWarning>
       <body className={`${mono.variable} ${display.variable} t`}>
         <a className="skip" href="#contenido">
           Ir al contenido
         </a>
-        <div className="shell">
-          <SiteHeader />
-          {children}
-          <SiteFooter />
-        </div>
+        <ThemeProvider>
+          <div className="shell">
+            <SiteHeader />
+            {children}
+            <SiteFooter />
+          </div>
+        </ThemeProvider>
         {/* Vercel Web Analytics solo existe en Vercel: en el sitio estático no se carga. */}
         {!STATIC_EXPORT && <Analytics />}
         {/* Contador de visitas privado (Cloudflare Web Analytics): solo en el sitio publicado en Cloudflare. */}
