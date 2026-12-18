@@ -1,36 +1,33 @@
 // app/layout.tsx
 import type { Metadata, Viewport } from "next";
-import { Archivo, Courier_Prime } from "next/font/google";
+import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
-import ThemeProvider from "@/components/providers/ThemeProvider";
-import SiteHeader from "@/components/site/SiteHeader";
-import SiteFooter from "@/components/site/SiteFooter";
+import SiteHeader from "@/components/term/SiteHeader";
+import SiteFooter from "@/components/term/SiteFooter";
 import { SITE_URL, STATIC_EXPORT } from "@/lib/site-url";
 import { CF_BEACON_SRC, CF_WEB_ANALYTICS_TOKEN } from "@/lib/analytics";
 
-// Una sola familia, con eje de ancho (wdth): los títulos usan la versión angosta y el texto, la normal.
-const archivo = Archivo({
+// Letra de terminal para todo el texto.
+const mono = JetBrains_Mono({
   subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
+  weight: ["400", "500"],
+  variable: "--font-mono",
   display: "swap",
 });
 
-// Letra de máquina de escribir para lo que en un legajo va mecanografiado: folios, rótulos y sellos.
-const maquina = Courier_Prime({
+// Solo para los títulos.
+const display = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-maquina",
+  weight: ["700"],
+  variable: "--font-display",
   display: "swap",
 });
 
-// Color de la barra del navegador en el móvil: sigue al sistema (no al botón del sitio).
+// Un solo modo, oscuro: la barra del navegador en el móvil toma el mismo fondo.
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F3EFE4" },
-    { media: "(prefers-color-scheme: dark)", color: "#15171C" },
-  ],
+  themeColor: "#050706",
+  colorScheme: "dark",
 };
 
 export const metadata: Metadata = {
@@ -101,17 +98,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    // next-themes cambia la clase de <html> (t-day / t-night) antes de pintar: de ahí `suppressHydrationWarning`.
-    <html lang="es" suppressHydrationWarning>
-      <body className={`${archivo.variable} ${maquina.variable} fv`}>
-        <ThemeProvider>
-          <a className="skip" href="#contenido">
-            Ir al contenido
-          </a>
+    <html lang="es">
+      <body className={`${mono.variable} ${display.variable} t`}>
+        <a className="skip" href="#contenido">
+          Ir al contenido
+        </a>
+        <div className="shell">
           <SiteHeader />
           {children}
           <SiteFooter />
-        </ThemeProvider>
+        </div>
         {/* Vercel Web Analytics solo existe en Vercel: en el sitio estático no se carga. */}
         {!STATIC_EXPORT && <Analytics />}
         {/* Contador de visitas privado (Cloudflare Web Analytics): solo en el sitio publicado en Cloudflare. */}

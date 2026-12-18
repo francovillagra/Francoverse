@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import ProjectsSection from "@/components/site/ProjectsSection";
+import Back from "@/components/term/Back";
+import Prompt from "@/components/term/Prompt";
+import ProjectList from "@/components/term/ProjectList";
 
 export const metadata: Metadata = {
   title: "Proyectos | Franco Villagra",
@@ -9,8 +11,11 @@ export const metadata: Metadata = {
 
 export default function ProyectosPage() {
   return (
-    <main id="contenido">
-      <ProjectsSection headingAs="h1" />
+    <main id="contenido" className="term">
+      <Back />
+      <h1 className="sr">Proyectos</h1>
+      <Prompt cmd="ls proyectos/" />
+      <ProjectList />
     </main>
   );
 }
