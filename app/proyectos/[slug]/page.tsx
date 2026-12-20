@@ -3,8 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import projects from "@/data/projects";
-import Back from "@/components/term/Back";
-import Prompt from "@/components/term/Prompt";
+import Back from "@/components/site/Back";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -35,43 +34,40 @@ export default async function ProyectoPage({ params }: Props) {
   const { title, summary, technologies, proofs, shot, demo, liveUrl } = project;
 
   return (
-    <main id="contenido" className="term">
-      <Back />
-      <Prompt cmd={`cat proyectos/${project.slug}.md`} />
-      <div className="v">
-        <h1>{title}</h1>
-        <p>{summary}</p>
-        <ul className="chips" aria-label="Tecnologías">
-          {technologies.map((t) => (
-            <li key={t}>{t}</li>
+    <main id="contenido" className="page">
+      <Back href="/#proyectos" label="Volver a proyectos" />
+      <h1>{title}</h1>
+      <p className="lead">{summary}</p>
+      <div className="btns">
+        {demo === "live" && liveUrl ? (
+          <a className="btn fill" href={liveUrl} target="_blank" rel="noopener noreferrer">
+            Ver demo
+          </a>
+        ) : demo === "paused" ? (
+          <span className="m">Demo en pausa</span>
+        ) : null}
+        <Link className="btn" href="/contacto">
+          Pedir el código
+        </Link>
+      </div>
+      {shot && (
+        <figure className="shot">
+          <Image src={shot.src} alt={shot.alt} width={960} height={600} sizes="(min-width: 860px) 780px, 100vw" />
+        </figure>
+      )}
+      <ul className="chips" aria-label="Tecnologías">
+        {technologies.map((t) => (
+          <li key={t}>{t}</li>
+        ))}
+      </ul>
+      {proofs && proofs.length > 0 && (
+        <ul className="proofs" aria-label="Lo que hoy se puede comprobar">
+          {proofs.map((proof) => (
+            <li key={proof}>{proof}</li>
           ))}
         </ul>
-        {proofs && proofs.length > 0 && (
-          <ul className="proofs" aria-label="Lo que hoy se puede comprobar">
-            {proofs.map((proof) => (
-              <li key={proof}>{proof}</li>
-            ))}
-          </ul>
-        )}
-        {shot && (
-          <figure>
-            <Image src={shot.src} alt={shot.alt} width={960} height={600} sizes="(min-width: 640px) 560px, 100vw" />
-          </figure>
-        )}
-        <div className="btns">
-          {demo === "live" && liveUrl ? (
-            <a className="btn fill" href={liveUrl} target="_blank" rel="noopener noreferrer">
-              Ver demo →
-            </a>
-          ) : demo === "paused" ? (
-            <span className="m">Demo en pausa</span>
-          ) : null}
-          <Link className="btn" href="/contacto">
-            Pedir el código
-          </Link>
-        </div>
-        <p className="m after">El código se comparte a pedido, bajo NDA.</p>
-      </div>
+      )}
+      <p className="m">El código se comparte a pedido, bajo NDA.</p>
     </main>
   );
 }

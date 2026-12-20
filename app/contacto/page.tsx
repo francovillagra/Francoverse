@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Back from "@/components/term/Back";
-import Prompt from "@/components/term/Prompt";
-import RevealEmail from "@/components/term/RevealEmail";
+import Back from "@/components/site/Back";
+import RevealEmail from "@/components/site/RevealEmail";
 
 export const metadata: Metadata = {
   title: "Contacto | Franco Villagra",
@@ -11,12 +10,11 @@ export const metadata: Metadata = {
 
 export default function ContactoPage() {
   return (
-    <main id="contenido" className="term">
+    <main id="contenido" className="page">
       <Back />
-      <Prompt cmd="cat contacto.md" />
-      <div className="v">
+      <div>
         <h1>Contacto</h1>
-        <p>Contame qué app querés probar o construir y con qué tecnologías, y te propongo un alcance por escrito.</p>
+        <p className="lead">Contame qué app querés probar o construir y con qué tecnologías, y te propongo un alcance por escrito.</p>
         <RevealEmail />
       </div>
     </main>

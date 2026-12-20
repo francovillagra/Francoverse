@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Back from "@/components/term/Back";
-import Prompt from "@/components/term/Prompt";
+import Back from "@/components/site/Back";
 
 export const metadata: Metadata = {
   title: "Prueba de penetración web | Franco Villagra",
@@ -20,12 +19,11 @@ const STEPS = [
 
 export default function ServicioPage() {
   return (
-    <main id="contenido" className="term">
+    <main id="contenido" className="page">
       <Back />
-      <Prompt cmd="cat servicios.md" />
-      <div className="v">
+      <div>
         <h1>Prueba de penetración web</h1>
-        <p>
+        <p className="lead">
           Pongo a prueba tu app web con técnicas de hacking ético y te entrego cada falla con su solución. El informe llega en 7 días
           hábiles.
         </p>
