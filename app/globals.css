@@ -35,9 +35,10 @@ html.t-light {
   --shot: #dde4da;
 }
 
-:root {
-  --body: var(--font-body), system-ui, sans-serif;
-  --display: var(--font-display), system-ui, sans-serif;
+/* Las variables de next/font están en <body>: las familias se definen ahí para que las resuelva. */
+body.s {
+  --body: var(--font-body), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: var(--font-display), system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 * { box-sizing: border-box; min-width: 0; }
