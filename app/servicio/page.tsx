@@ -3,7 +3,7 @@ import Link from "next/link";
 import Back from "@/components/site/Back";
 
 export const metadata: Metadata = {
-  title: "Prueba de penetración web | Franco Villagra",
+  title: "Revisión de seguridad de tu app web | Franco Villagra",
   description:
     "Pongo a prueba tu app web con técnicas de hacking ético y te entrego cada falla con su solución. El informe llega en 7 días hábiles.",
   alternates: { canonical: "/servicio" },
@@ -22,7 +22,7 @@ export default function ServicioPage() {
     <main id="contenido" className="page">
       <Back />
       <div>
-        <h1>Prueba de penetración web</h1>
+        <h1>Revisión de seguridad de tu app web</h1>
         <p className="lead">
           Pongo a prueba tu app web con técnicas de hacking ético y te entrego cada falla con su solución. El informe llega en 7 días
           hábiles.

@@ -14,7 +14,7 @@ export default function Home() {
 
       <section id="servicio" className="strip" aria-labelledby="servicio-t">
         <div>
-          <h2 id="servicio-t">Prueba de penetración web</h2>
+          <h2 id="servicio-t">Revisión de seguridad de tu app web</h2>
           <p>Pongo a prueba tu app web con técnicas de hacking ético y te entrego cada falla con su solución. El informe llega en 7 días hábiles.</p>
         </div>
         <div className="btns">

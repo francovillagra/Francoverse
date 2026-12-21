@@ -32,7 +32,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: 'Franco Villagra — Pentester web y desarrollador full stack',
-  description: 'Franco Villagra, pentester web y desarrollador full stack. Pruebas de penetración web y desarrollo de apps seguras con Next.js, FastAPI y Supabase. Proyectos y CV.',
+  description: 'Franco Villagra, pentester web y desarrollador full stack. Revisiones de seguridad de apps web y desarrollo de apps seguras con Next.js, FastAPI y Supabase. Proyectos y CV.',
   keywords: [
     'Franco Villagra',
     'desarrollador',
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Franco Villagra — Pentester web y desarrollador full stack',
-    description: 'Pruebas de penetración web y desarrollo de apps seguras con Next.js, FastAPI y Supabase. Cada falla con su evidencia y su solución. Proyectos y CV.',
+    description: 'Revisiones de seguridad de apps web y desarrollo de apps seguras con Next.js, FastAPI y Supabase. Cada falla con su evidencia y su solución. Proyectos y CV.',
     url: SITE_URL,
     siteName: 'Franco Villagra Portfolio',
     locale: 'es_AR',
@@ -77,7 +77,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Franco Villagra — Pentester web y desarrollador full stack',
-    description: 'Pruebas de penetración web y desarrollo de apps seguras con Next.js, FastAPI y Supabase. Cada falla con su evidencia y su solución. Proyectos y CV.',
+    description: 'Revisiones de seguridad de apps web y desarrollo de apps seguras con Next.js, FastAPI y Supabase. Cada falla con su evidencia y su solución. Proyectos y CV.',
     images: ['/og-image.png?v=2'],
   },
   robots: {
