@@ -176,3 +176,8 @@ html.t-light .to-dark { display: inline; }
 .rep-findings li p:last-child { color: var(--mut); font-size: 15px; }
 .rep-list { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
 .rep-sign { margin-top: 40px !important; color: var(--dim); font-size: 14px; }
+
+/* Formación: un renglón por estudio, con la institución y el año debajo. */
+.edu { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.edu b { display: block; font-weight: 600; }
+.edu span { display: block; color: var(--mut); font-size: 15px; }
