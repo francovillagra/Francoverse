@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Back from "@/components/term/Back";
-import Prompt from "@/components/term/Prompt";
-import ProjectList from "@/components/term/ProjectList";
+import Back from "@/components/site/Back";
+import ProjectGrid from "@/components/site/ProjectGrid";
 
 // Estas direcciones existen desde el portfolio anterior (y están en el mapa del sitio y en enlaces ajenos): se
 // mantienen. Las secciones válidas se generan al compilar (necesario para el modo estático) y cualquier otra
@@ -49,21 +48,19 @@ export default async function SectionPage({ params }: Props) {
 
   if (section === "projects") {
     return (
-      <main id="contenido" className="term">
+      <main id="contenido" className="page wide">
         <Back />
-        <h1 className="sr">Proyectos</h1>
-        <Prompt cmd="ls proyectos/" />
-        <ProjectList />
+        <h1>Proyectos</h1>
+        <ProjectGrid />
       </main>
     );
   }
 
   if (section === "cv") {
     return (
-      <main id="contenido" className="term">
+      <main id="contenido" className="page">
         <Back />
-        <Prompt cmd="cat cv.md" />
-        <div className="v">
+        <div>
           <h1>CV</h1>
           <p>Currículum en PDF, de una página.</p>
           <div className="btns">
@@ -77,10 +74,9 @@ export default async function SectionPage({ params }: Props) {
   }
 
   return (
-    <main id="contenido" className="term">
+    <main id="contenido" className="page">
       <Back />
-      <Prompt cmd="cat sobre-mi.md" />
-      <div className="v">
+      <div>
         <h1>Sobre mí</h1>
         <p>
           Soy pentester web y desarrollador full stack. Pruebo la seguridad de aplicaciones web con técnicas de hacking ético y construyo

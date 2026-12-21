@@ -1,5 +1,5 @@
 // El correo no se escribe entero en el código para que no quede en el HTML ni sea fácil de levantar por robots:
-// se arma en el navegador cuando la persona toca "Mostrar mail" (components/term/RevealEmail.tsx).
+// se arma en el navegador cuando la persona toca "Mostrar mail" (components/site/RevealEmail.tsx).
 const EMAIL_PARTS = ["fvillagra.dev", "gmail.com"] as const;
 
 export function contactEmail(): string {

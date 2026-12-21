@@ -29,16 +29,14 @@ export default function RevealEmail() {
   };
 
   return (
-    <>
+    <div className="btns">
       <p className="mail">{email}</p>
-      <div className="btns">
-        <a className="btn fill" href={reviewMailto(email)}>
-          Escribirme
-        </a>
-        <button className="btn" type="button" onClick={onCopy}>
-          {copy}
-        </button>
-      </div>
-    </>
+      <a className="btn fill" href={reviewMailto(email)}>
+        Escribirme
+      </a>
+      <button className="btn" type="button" onClick={onCopy}>
+        {copy}
+      </button>
+    </div>
   );
 }
