@@ -38,10 +38,24 @@ const META: Record<Section, { title: string; description: string; canonical: str
 // Formación, tomada del CV (public/cv-franco-villagra.pdf). Si cambia el CV, se actualiza acá también.
 const EDUCATION = [
   { title: "Diplomatura en Desarrollo Full Stack", where: "Universidad Tecnológica Nacional (UTN) · 2023" },
-  { title: "Curso Universitario de Ciberseguridad (Módulo III) y Taller", where: "Facultad de Ingeniería del Ejército (UNDEF) · 2026" },
   { title: "Licenciatura en Ciberdefensa", where: "Facultad de Defensa Nacional (FADENA) · Iniciada en 2025" },
-  { title: "PortSwigger Web Security Academy", where: "Laboratorios prácticos de pentesting web" },
 ] as const;
+
+// Certificaciones y cursos. Solo se muestran los que tienen `show: true`: los pendientes quedan cargados acá pero no
+// salen en la página ni en el HTML. Cuando Franco termine uno, se pone `show: true` y su enlace de verificación en `verifyUrl`
+// (el enlace oficial del emisor, para que un cliente pueda comprobarlo).
+type Cert = { title: string; where: string; show: boolean; verifyUrl?: string };
+const CERTIFICATIONS: Cert[] = [
+  { title: "Curso Universitario de Ciberseguridad (Módulo III) y Taller", where: "Facultad de Ingeniería del Ejército (UNDEF) · 2026", show: true },
+  { title: "PortSwigger Web Security Academy", where: "Laboratorios prácticos de pentesting web", show: true },
+  // Pendientes: se activan cuando llegue la certificación con su enlace.
+  { title: "API Security Fundamentals", where: "APIsec University", show: false },
+  { title: "OWASP API Security Top 10 and Beyond", where: "APIsec University", show: false },
+  { title: "API Penetration Testing", where: "APIsec University", show: false },
+  { title: "Certificación ASCP", where: "APIsec University", show: false },
+  { title: "Burp Suite Certified Practitioner (BSCP)", where: "PortSwigger", show: false },
+];
+const SHOWN_CERTS = CERTIFICATIONS.filter((c) => c.show);
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { section } = await params;
@@ -105,6 +119,29 @@ export default async function SectionPage({ params }: Props) {
                   <li key={title}>
                     <b>{title}</b>
                     <span>{where}</span>
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+          <div>
+            <dt>Certificaciones</dt>
+            <dd>
+              <ul className="edu">
+                {SHOWN_CERTS.map(({ title, where, verifyUrl }) => (
+                  <li key={title}>
+                    <b>{title}</b>
+                    <span>
+                      {where}
+                      {verifyUrl && (
+                        <>
+                          {" · "}
+                          <a href={verifyUrl} target="_blank" rel="noopener noreferrer">
+                            Verificar
+                          </a>
+                        </>
+                      )}
+                    </span>
                   </li>
                 ))}
               </ul>
