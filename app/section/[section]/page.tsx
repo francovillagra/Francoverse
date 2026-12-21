@@ -43,6 +43,17 @@ const EDUCATION = [
   { title: "PortSwigger Web Security Academy", where: "Laboratorios prácticos de pentesting web" },
 ] as const;
 
+// Cursos y certificaciones que Franco tiene por hacer. Se marcan como tales: no son títulos obtenidos.
+// Cuando empiece uno, su estado pasa a "En curso"; cuando lo termine, se mueve a EDUCATION con el año.
+type Upcoming = { title: string; where: string; status: "En curso" | "Próximamente" };
+const UPCOMING: Upcoming[] = [
+  { title: "API Security Fundamentals", where: "APIsec University", status: "Próximamente" },
+  { title: "OWASP API Security Top 10 and Beyond", where: "APIsec University", status: "Próximamente" },
+  { title: "API Penetration Testing", where: "APIsec University", status: "Próximamente" },
+  { title: "Certificación ASCP", where: "APIsec University", status: "Próximamente" },
+  { title: "Burp Suite Certified Practitioner (BSCP)", where: "PortSwigger", status: "Próximamente" },
+];
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { section } = await params;
   if (!isSection(section)) return {};
@@ -105,6 +116,21 @@ export default async function SectionPage({ params }: Props) {
                   <li key={title}>
                     <b>{title}</b>
                     <span>{where}</span>
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+          <div>
+            <dt>Próximos cursos</dt>
+            <dd>
+              <ul className="edu">
+                {UPCOMING.map(({ title, where, status }) => (
+                  <li key={title}>
+                    <b>{title}</b>
+                    <span>
+                      {where} · <em className={status === "En curso" ? "now" : undefined}>{status}</em>
+                    </span>
                   </li>
                 ))}
               </ul>

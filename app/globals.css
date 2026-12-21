@@ -181,3 +181,5 @@ html.t-light .to-dark { display: inline; }
 .edu { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .edu b { display: block; font-weight: 600; }
 .edu span { display: block; color: var(--mut); font-size: 15px; }
+.edu em { font-style: normal; }
+.edu em.now { color: var(--acc); font-weight: 600; }
