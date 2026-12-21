@@ -96,9 +96,9 @@ html.t-light .to-dark { display: inline; }
 .btn.fill:hover { background: var(--acc-h); border-color: var(--acc-h); color: var(--on-acc); }
 
 /* ---- Portada ---- */
-.hero { padding: clamp(32px, 6vw, 80px) 0 56px; max-width: 840px; }
+.hero { padding: clamp(32px, 6vw, 80px) 0 56px; max-width: 940px; }
 .eyebrow { margin: 0 0 20px; color: var(--acc); font-size: 15px; font-weight: 500; }
-.hero h1 { margin: 0; font-family: var(--display); font-size: clamp(34px, 5.4vw, 62px); line-height: 1.06; letter-spacing: -0.02em; font-weight: 700; }
+.hero h1 { margin: 0; font-family: var(--display); font-size: clamp(34px, 5.2vw, 58px); line-height: 1.08; letter-spacing: -0.02em; font-weight: 700; }
 .avail { display: inline-flex; align-items: center; gap: 10px; margin: 24px 0 0; color: var(--mut); font-size: 15px; }
 .avail::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--acc); }
 
