@@ -35,6 +35,14 @@ const META: Record<Section, { title: string; description: string; canonical: str
   },
 };
 
+// Formación, tomada del CV (public/cv-franco-villagra.pdf). Si cambia el CV, se actualiza acá también.
+const EDUCATION = [
+  { title: "Diplomatura en Desarrollo Full Stack", where: "Universidad Tecnológica Nacional (UTN) · 2023" },
+  { title: "Curso Universitario de Ciberseguridad (Módulo III) y Taller", where: "Facultad de Ingeniería del Ejército (UNDEF) · 2026" },
+  { title: "Licenciatura en Ciberdefensa", where: "Facultad de Defensa Nacional (FADENA) · Iniciada en 2025" },
+  { title: "PortSwigger Web Security Academy", where: "Laboratorios prácticos de pentesting web" },
+] as const;
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { section } = await params;
   if (!isSection(section)) return {};
@@ -91,7 +99,16 @@ export default async function SectionPage({ params }: Props) {
         <dl className="facts">
           <div>
             <dt>Formación</dt>
-            <dd>Desarrollo Full Stack (UTN). Licenciatura en Ciberdefensa (FADENA), en pausa.</dd>
+            <dd>
+              <ul className="edu">
+                {EDUCATION.map(({ title, where }) => (
+                  <li key={title}>
+                    <b>{title}</b>
+                    <span>{where}</span>
+                  </li>
+                ))}
+              </ul>
+            </dd>
           </div>
           <div>
             <dt>Stack</dt>
