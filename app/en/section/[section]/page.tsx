@@ -31,7 +31,7 @@ const META: Record<Section, { title: string; description: string; path: string }
   },
   cv: {
     title: "CV | Franco Villagra",
-    description: "Résumé of Franco Villagra, web pentester and full stack developer, as a PDF (in Spanish).",
+    description: "Résumé of Franco Villagra, web pentester and full stack developer, as a PDF.",
     path: "/section/cv",
   },
 };
@@ -63,9 +63,9 @@ export default async function SectionEnPage({ params }: Props) {
         <Back href="/en" label="Back to home" />
         <div>
           <h1>CV</h1>
-          <p>One-page résumé as a PDF, in Spanish.</p>
+          <p>One-page résumé as a PDF.</p>
           <div className="btns">
-            <a className="btn fill" href="/cv-franco-villagra.pdf" download="CV-Franco-Villagra.pdf">
+            <a className="btn fill" href="/cv-franco-villagra-en.pdf" download="CV-Franco-Villagra-EN.pdf">
               Download CV (PDF)
             </a>
           </div>

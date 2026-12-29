@@ -44,8 +44,8 @@ export default function HomeEn() {
         </div>
         <div className="contact-a">
           <RevealEmail lang="en" />
-          <a className="btn" href="/cv-franco-villagra.pdf" download="CV-Franco-Villagra.pdf">
-            Download CV (Spanish)
+          <a className="btn" href="/cv-franco-villagra-en.pdf" download="CV-Franco-Villagra-EN.pdf">
+            Download CV
           </a>
         </div>
       </section>
