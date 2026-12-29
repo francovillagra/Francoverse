@@ -88,6 +88,7 @@ img { max-width: 100%; }
 .lang { gap: 6px; text-decoration: none; color: var(--mut); }
 .lang .on { color: var(--ink); font-weight: 600; }
 .lang:hover .on { color: var(--acc); }
+.lang .globe { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-right: 2px; }
 .to-dark { display: none; }
 html.t-light .to-light { display: none; }
 html.t-light .to-dark { display: inline; }
