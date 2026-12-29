@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { languages } from "@/lib/i18n";
 import Link from "next/link";
 import Back from "@/components/site/Back";
 
@@ -6,7 +7,7 @@ export const metadata: Metadata = {
   title: "Revisión de seguridad de tu app web | Franco Villagra",
   description:
     "Pongo a prueba tu app web con técnicas de hacking ético y te entrego cada falla con su solución. El informe llega en 7 días hábiles.",
-  alternates: { canonical: "/servicio" },
+  alternates: { canonical: "/servicio", languages: languages("/servicio") },
 };
 
 const STEPS = [

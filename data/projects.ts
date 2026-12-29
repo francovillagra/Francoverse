@@ -31,6 +31,8 @@ export interface Project {
   shot?: { src: string; alt: string };
   /** Página pública del proyecto cuando no hay una demo con pantalla (por ejemplo, una API). */
   site?: { url: string; label: string };
+  /** Los mismos textos en inglés, para /en. Lo que no esté acá se muestra igual en los dos idiomas (tecnologías, enlaces). */
+  en: { title: string; line: string; summary: string; proofs?: string[]; shotAlt?: string };
 }
 
 const projects: Project[] = [
@@ -57,6 +59,17 @@ const projects: Project[] = [
       src: "/projects/scanner-demo.webp",
       alt: "Informe de ejemplo del escáner: el sello CON OBSERVACIONES y el resumen de 6 hallazgos por gravedad.",
     },
+    en: {
+      title: "Web vulnerability scanner",
+      line: "A basic security check of any website, no sign-up needed",
+      summary: "A basic security check for a website, no sign-up needed: HTTPS and TLS certificate, headers, cookies and exposed information, with recommendations in plain language.",
+      proofs: [
+        "218 automated tests",
+        "Continuous integration with GitHub Actions",
+        "Layered SSRF defense, with regression tests",
+      ],
+      shotAlt: "Sample scanner report: the “CON OBSERVACIONES” (with findings) stamp and the summary of 6 findings by severity.",
+    },
   },
   {
     id: "p3",
@@ -80,6 +93,17 @@ const projects: Project[] = [
       src: "/projects/recon-scope-demo.webp",
       alt: "Demo del Mapa de superficie de ataque: el informe de un reconocimiento de ejemplo, con los hallazgos por gravedad y los pasos del motor.",
     },
+    en: {
+      title: "Attack surface map",
+      line: "Which parts of a website are exposed to the internet",
+      summary: "Maps which parts of a website are exposed on the internet, and only with its owner's authorization: subdomains, ports and technologies.",
+      proofs: [
+        "272 automated tests",
+        "End-to-end test with Docker Compose in CI",
+        "Findings from my own review (SSRF, DoS, dependencies) fixed and covered by tests",
+      ],
+      shotAlt: "Attack surface map demo: the report of a sample reconnaissance, with findings by severity and the engine's steps.",
+    },
   },
   {
     id: "p4",
@@ -102,6 +126,17 @@ const projects: Project[] = [
     shot: {
       src: "/projects/log-sentinel-demo.webp",
       alt: "Demo del Detector de ataques web: el registro del servidor con las peticiones de un ataque y las alertas de gravedad alta y media.",
+    },
+    en: {
+      title: "Web attack detector",
+      line: "Real-time alerts from server logs",
+      summary: "Reads a website's access logs and alerts in real time when it spots attack patterns: brute force, SQL injection, path traversal, XSS and scanners. Alerts show up on a live dashboard. It is a portfolio project: it detects and alerts, it does not block.",
+      proofs: [
+        "760 automated tests",
+        "Findings from my own review (ReDoS, unbounded inputs) fixed and covered by tests",
+        "Non-root container image, built in CI",
+      ],
+      shotAlt: "Web attack detector demo: the server log with the requests of an attack and the high and medium severity alerts.",
     },
   },
   {
@@ -127,7 +162,33 @@ const projects: Project[] = [
       src: "/projects/auth-api-demo.webp",
       alt: "Demo de Login seguro: Ana inicia sesión en una tienda inventada, recibe un pase de 15 minutos y una llave de un solo uso, y al lado se explica qué hizo el sistema.",
     },
+    en: {
+      title: "Secure login",
+      line: "Protected sign-up and sign-in",
+      summary: "Sign-up and sign-in API: passwords hashed with bcrypt, JWT tokens, rate limiting and role-protected routes. Logging out revokes the session.",
+      proofs: [
+        "Refresh tokens with rotation and reuse detection",
+        "RLS enabled on all 4 database tables",
+        "Integration tests against a real PostgreSQL database in CI",
+        "API deployed and responding online",
+      ],
+      shotAlt: "Secure login demo: Ana signs in to a made-up store, gets a 15-minute pass and a one-time key, and a side panel explains what the system did.",
+    },
   },
 ];
+
+/** El proyecto con sus textos en el idioma pedido. En español devuelve el mismo objeto, sin cambios. */
+export function localize(project: Project, lang: "es" | "en"): Project {
+  if (lang === "es") return project;
+  const { title, line, summary, proofs, shotAlt } = project.en;
+  return {
+    ...project,
+    title,
+    line,
+    summary,
+    proofs: proofs ?? project.proofs,
+    shot: project.shot && { ...project.shot, alt: shotAlt ?? project.shot.alt },
+  };
+}
 
 export default projects;
