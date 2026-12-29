@@ -4,10 +4,9 @@ import { Inter, Space_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import ThemeProvider from "@/components/providers/ThemeProvider";
-import SiteHeader from "@/components/site/SiteHeader";
-import SiteFooter from "@/components/site/SiteFooter";
 import { SITE_URL, STATIC_EXPORT } from "@/lib/site-url";
 import { CF_BEACON_SRC, CF_WEB_ANALYTICS_TOKEN } from "@/lib/analytics";
+import { LANG_SCRIPT, languages } from "@/lib/i18n";
 
 // Letra del texto.
 const body = Inter({
@@ -57,6 +56,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: '/',
+    languages: languages('/'),
   },
   openGraph: {
     title: 'Franco Villagra — Pentester web y desarrollador full stack',
@@ -99,17 +99,15 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // next-themes pone la clase del modo en <html> antes de pintar: de ahí `suppressHydrationWarning`.
+    // El HTML sale con `lang="es"`; en las páginas en inglés (/en) el script de <head> lo cambia a "en" antes de pintar.
     <html lang="es" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: LANG_SCRIPT }} />
+      </head>
       <body className={`${body.variable} ${display.variable} s`}>
-        <a className="skip" href="#contenido">
-          Ir al contenido
-        </a>
+        {/* La cabecera, el pie y el enlace "Ir al contenido" van en app/(es)/layout.tsx y app/en/layout.tsx, cada uno en su idioma. */}
         <ThemeProvider>
-          <div className="wrap">
-            <SiteHeader />
-            {children}
-            <SiteFooter />
-          </div>
+          <div className="wrap">{children}</div>
         </ThemeProvider>
         {/* Vercel Web Analytics solo existe en Vercel: en el sitio estático no se carga. */}
         {!STATIC_EXPORT && <Analytics />}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { languages } from "@/lib/i18n";
 import Link from "next/link";
 import Back from "@/components/site/Back";
 
@@ -6,7 +7,7 @@ export const metadata: Metadata = {
   title: "Informe de muestra | Franco Villagra",
   description:
     "Informe de muestra de una revisión de seguridad real: una API de autenticación en Next.js y Supabase, con cada hallazgo, su gravedad y cómo corregirlo.",
-  alternates: { canonical: "/informe-de-muestra" },
+  alternates: { canonical: "/informe-de-muestra", languages: languages("/informe-de-muestra") },
 };
 
 // Versión corta del informe de una revisión real de un proyecto propio (Login seguro), revisado por Franco el 16/12/2026.

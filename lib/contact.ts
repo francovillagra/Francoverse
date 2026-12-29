@@ -7,9 +7,17 @@ export function contactEmail(): string {
 }
 
 /** Enlace de correo para contar un proyecto (prueba de seguridad o desarrollo), con el asunto y una guía de qué contar ya escritos. */
-export function reviewMailto(email: string): string {
-  const subject = "Quiero contarte un proyecto";
-  const body = [
+export function reviewMailto(email: string, lang: "es" | "en" = "es"): string {
+  if (lang === "en") return mailto(email, "I'd like to tell you about a project", [
+    "Hi Franco, I'd like to tell you about a project.",
+    "",
+    "What I need (security review, development or both):",
+    "Site or app:",
+    "Technologies (Next.js, FastAPI, Supabase, others):",
+    "What worries me or what I want to secure:",
+    "Timeline I have in mind:",
+  ]);
+  return mailto(email, "Quiero contarte un proyecto", [
     "Hola Franco, quiero contarte un proyecto.",
     "",
     "Qué necesito (prueba de seguridad, desarrollo o las dos):",
@@ -17,7 +25,9 @@ export function reviewMailto(email: string): string {
     "Tecnologías (Next.js, FastAPI, Supabase, otras):",
     "Qué me preocupa o qué quiero asegurar:",
     "Plazo que tengo en mente:",
-  ].join("\n");
+  ]);
+}
 
-  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+function mailto(email: string, subject: string, lines: string[]): string {
+  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
 }

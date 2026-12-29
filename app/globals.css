@@ -84,6 +84,10 @@ img { max-width: 100%; }
 .soc a:hover { color: var(--acc); }
 .mode { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line2); background: transparent; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
 .mode:hover { border-color: var(--acc); color: var(--acc); }
+/* Botón ES/EN: el idioma actual resaltado, el otro atenuado. */
+.lang { gap: 6px; text-decoration: none; color: var(--mut); }
+.lang .on { color: var(--ink); font-weight: 600; }
+.lang:hover .on { color: var(--acc); }
 .to-dark { display: none; }
 html.t-light .to-light { display: none; }
 html.t-light .to-dark { display: inline; }
@@ -143,6 +147,7 @@ html.t-light .to-dark { display: inline; }
 .page p { margin: 0 0 14px; }
 .lead { font-size: 19px; }
 .m { color: var(--mut); font-size: 15px; }
+.demo-lang { margin-top: 12px; }
 
 .steps { list-style: none; margin: 28px 0 20px; padding: 0; display: grid; gap: 12px; counter-reset: s; }
 .steps li { counter-increment: s; padding: 18px 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--mut); }
