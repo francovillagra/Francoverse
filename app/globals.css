@@ -147,6 +147,7 @@ html.t-light .to-dark { display: inline; }
 .page p { margin: 0 0 14px; }
 .lead { font-size: 19px; }
 .m { color: var(--mut); font-size: 15px; }
+.demo-lang { margin-top: 12px; }
 
 .steps { list-style: none; margin: 28px 0 20px; padding: 0; display: grid; gap: 12px; counter-reset: s; }
 .steps li { counter-increment: s; padding: 18px 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--mut); }

@@ -54,7 +54,7 @@ export default async function ProyectoEnPage({ params }: Props) {
           Request the code
         </Link>
       </div>
-      {demo === "live" && <p className="m">The demo is in Spanish.</p>}
+      {demo === "live" && <p className="m demo-lang">The demo is in Spanish.</p>}
       {shot && (
         <figure className="shot">
           <Image src={shot.src} alt={shot.alt} width={960} height={600} sizes="(min-width: 860px) 780px, 100vw" />
